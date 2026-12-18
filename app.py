@@ -189,8 +189,10 @@ DEFAULT_TAKTIKAK = [
   }
 ]
 
-if "taktikak" not in st.session_state:
-    st.session_state["taktikak"] = DEFAULT_TAKTIKAK.copy()
+if "egyedi_taktikak" not in st.session_state:
+    st.session_state["egyedi_taktikak"] = []
+st.session_state["taktikak"] = DEFAULT_TAKTIKAK + st.session_state["egyedi_taktikak"]
+
 
 st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
 st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
