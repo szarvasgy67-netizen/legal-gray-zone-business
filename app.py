@@ -513,7 +513,7 @@ with tab6:
         "pasztori_sugallat_isteni_akarat": (216, 0), # 18 évig (216 hó) benne marad a közösségben
         "biorezonancia_alternativ_diagnosztika": (12, 0),
         "csodaszerek_anekdotikus_gyogyitas": (9, 0),
-        "aukcios_armanipulacio": (36, 36),           # 3 évente vesz egy újabb "befektetési" képet
+        "aukcios_armanipulacio": (108, 36),          # 9 éven át (108 hó) 3 évente (36 hó) vesz egy újabb "befektetési" képet
         "rejtett_hibak_kereskedelem": (48, 48),      # 4 évente belefut egy rossz vételbe
         "teleshop_ekszer_tv_surgetes": (24, 0),
         "fake_guru_course": (6, 0),
