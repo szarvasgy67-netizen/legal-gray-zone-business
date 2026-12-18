@@ -278,6 +278,22 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "📉 Vagyonrombolási Rangsor"
 ])
 
+REJTO_PAJZS = {
+    "mlm_piramis": "„Nem vesztettem el a megtakarításomat, hanem vettem belőle egy háromszázötvenezer forintos vitamin-készletet és egy életre szóló emberismeretet – a barátaim meg amúgy is csak hátráltattak volna a jachtom megvásárlásában.”",
+    "prosperity_gospel": "„Az égiek nem bankautomaták, kérem: ha most elvitték az utolsó húszezresemet is, az csak azért van, mert odafent épp egy nagyobb kamatú égi kötvényt állítanak ki a nevemre.”",
+    "pasztori_sugallat_isteni_akarat": "„Én a pénzt közvetlenül a Teremtőnek utaltam; ha a főtisztelendő úr közben vett belőle egy terepjárót, az már az ő elszámolási gondja lesz a túlvilágon.”",
+    "biorezonancia_alternativ_diagnosztika": "„A körzeti orvos szerint kutya bajom, de a villogó műszer ötvenezerért kimutatta a sarki fény okozta auratörést – ha nem járok ide havonta, már rég elvitt volna a huzat.”",
+    "csodaszerek_anekdotikus_gyogyitas": "„Ha javultam tőle, az a cseppek csodája; ha meg rosszabbul lettem, az csak a méregtelenítés diadala – ilyen biztosra még a lóversenyen sem lehet fogadni!”",
+    "aukcios_armanipulacio": "„Kérem, én nem buktam rajta kétmilliót, hanem mecénássá nemesedtem: a kép ott lóg a falon, és a dédunokáim idejében majd biztosan felébred a műértő közönség.”",
+    "rejtett_hibak_kereskedelem": "„Igaz, hogy a motorja már az első sarkon kiköpte a vezérműszíjat, de egy nyugdíjas svájci orvos garázsából származik – ha ráköltök még másfél milliót, legalább tudom, mi zörög benne.”",
+    "teleshop_ekszer_tv_surgetes": "„Negyvenezerért vettem egy aranyozott rézgyűrűt, ami az eredeti árához képest féláron volt – igaz, hogy az eredeti árát csak a műsorvezető látta álmában.”",
+    "fake_guru_course": "„A félmilliós tanfolyam azért nem hozott még egy fillért sem, mert a tizenkettedik leckénél tartok, és a milliárdossá válás titka nyilván a tizenharmadikban van elrejtve.”",
+    "dark_patterns_sub": "„Havi nyolcezer forintot vonnak le egy olyan szolgáltatásért, amit sosem használok, de legalább edzésben tartom a bankkártyámat – majd jövő kedden felhívom őket.”",
+    "statusz_luxus_fogyasztas": "„Lehet, hogy hónap végén vajas kenyéren élek, de amikor megállok a piros lámpánál, a szomszéd sávban ülő könyvelő is látja, hogy én egy másik ligában játszom.”",
+    "csoportnyomas_nyaralas_sieles": "„Igaz, hogy személyi kölcsönből síeltünk egy hétig Ausztriában, de a fényképeket elnézve még a sógorom is sárgult az irigységtől – a családi emlékeken pedig nem szabad garasoskodni.”",
+    "presztizs_maganiskola_buborek": "„Az igaz, hogy a diploma után ugyanannyit keres, mint az államiból kikerült unokatestvére, de legalább olyan úri társaságban töltötte a tizenkét évet.”",
+    "barati_rokoni_vissza_nem_fizetett_kolcson": "„Másfél millió forintom bánja, de legalább kiderült, hogy a sógorom nemcsak szavahihetetlen, hanem még sértődékeny is – ennyi pénzért egy ilyen alapos jellemrajz ma már ajándék!”"
+}
 
 df = pd.DataFrame(st.session_state["taktikak"])
 
