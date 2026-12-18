@@ -502,6 +502,8 @@ with tab6:
         "statusz_luxus_fogyasztas": (240, 48),       # 20 évig tartja a státuszt, 4 évente (48 hó) új autót vesz
         "csoportnyomas_nyaralas_sieles": (216, 0),   # 18 évig (amíg a gyerekek felnőnek) minden évben mennek
         "presztizs_maganiskola_buborek": (144, 0)    # 12 évig (általános + gimnázium) fizetik a tandíjat
+        "barati_rokoni_vissza_nem_fizetett_kolcson": (60, 0),  # 5 évig reménykedik a visszafizetésben, miközben elúszik a kamat
+
     }
 
     v_col1, v_col2, v_col3 = st.columns(3)
