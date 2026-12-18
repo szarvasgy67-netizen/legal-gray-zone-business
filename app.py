@@ -322,68 +322,125 @@ with tab1:
                     st.info(f"🎩 **Az Áldozat Önámítási Pajzsa (Rejtő Jenő módra):** *{pajzs_szoveg}*")
 
 
-# --- 2. FÜL: ÉLŐ MANIPULÁCIÓ-DETEKTOR ---
+# --- 2. FÜL: ÉLŐ MANIPULÁCIÓ-DETEKTOR (KÖRÜLBELÜLI EGYEZÉSSEL & KIVÉTELKEZELÉSSEL) ---
 with tab2:
-    st.subheader("🔍 Élő Szövegelemző & Manipuláció-Detektor")
+    st.subheader("🔍 Élő Szövegelemző & Szómágia-Detektor (14 Modellre Kalibrálva)")
+    st.markdown("""
+    Illessz be ide egy gyanús prédikációt, toborzó üzenetet, hirdetést vagy érvelést! A motor **körülbelüli egyezéssel (fuzzy matching)** 
+    is felismeri a ragozott és elírt manipulációs paneleket mind a 14 modellből, miközben **különbséget tesz a valódi önkéntesség** 
+    (pl. *„jókedvű adakozó”*) és a **kényszerítő szómágia** között.
+    """)
+
     minta_szoveg = (
-        "Szia! Csak ma este, csak ebben az adásban vágtuk le az árát 40%-kal! "
-        "Már izzanak a vonalak, egy idős orvos használta, csak garázsban állt, de már indultak érte vidékről. "
-        "Az Úr azt helyezte a szívemre, hogy ez sejtszinten oldja az energetikai blokkokat, és passzív jövedelmet hoz!"
+        "Kedves Testvéreim, fel szeretném hívni a figyelmeteket a Malakiás átokra, amiben arról van szó, "
+        "hogy Istent csalták meg a tizeddel és az áldoznivalóval. Már Ábrahám is adott tizedet, ez örök kötelezettség!"
     )
-    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=140)
+    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=150)
 
+    erzekenyseg = st.slider(
+        "Körülbelüli egyezés érzékenysége (alacsonyabb = több hasonló szót is megfog):",
+        min_value=0.65, max_value=0.95, value=0.76, step=0.02
+    )
+
+    # Valódi önkéntességet jelző kifejezések (ezekre NEM dob riasztást)
+    POZITIV_KIVETELEK = [
+        "jókedvű adakozó", "szabad akarat", "nincs kényszer", "nem kötelező", "szívből jövő", "önkéntes támogatás"
+    ]
+
+    # Bővített szómágia-szótár mind a 14 modellre
     MINTAK = {
-        "Hamis sürgetés / FOMO & Teleshop pánikkeltés": [
-            "csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "csak ebben az adásban", "izzanak a vonalak", "már csak pár darab", "kihagyhatatlan alkalom"
+        "1. Vallási tizedkényszer, átok-fenyegetés & Ábrahám-érv": [
+            "malakiás", "átok", "átkot", "átokra", "tized", "áldoznivaló", "istent csal", "istent lop", "meglopjátok",
+            "ábrahám is adott", "ábrahám tized", "kötelező tized", "szívemre helyezte", "engedelmesség",
+            "ne a bankszámládra", "prófétai", "isteni akarat", "vess magot", "tízszeresen", "hitből cselekedj"
         ],
-        "Passzív jövedelem / Könnyű meggazdagodás ígérete": [
-            "passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "garantált", "tízszeresen", "értékálló befektetés"
+        "2. MLM & Hálózati toborzó szómágia": [
+            "passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "legnagyobb piramisjáték",
+            "nem akarod eléggé", "negatívak a barátaid", "életminőséget adunk", "gyémánt szint", "eszembe jutottál", "belső kör"
         ],
-        "Spirituális tekintély & Bűntudatkeltés": [
-            "szívemre helyezte", "engedelmesség", "áldozatot hozni", "ne a bankszámládra nézz", "nem akarod eléggé", "hit kérdése", "prófétai"
+        "3. Kuruzslás, Biorezonancia & Csodaszer-ígéretek": [
+            "sejtszinten", "gyógyszerlobbi", "energetikai blokk", "méregtelenítés", "gyógyulási krízis",
+            "ismerősöm meggyógyult", "mellékhatások nélkül", "eltitkolják", "közérzetjavító", "ősi természetes formula", "nincs veszítenivalód"
         ],
-        "Áltudományos & Egészségügyi manipuláció": [
-            "sejtszinten", "gyógyszerlobbi", "energetikai blokk", "méregtelenítés", "ismerősöm meggyógyult", "mellékhatások nélkül", "eltitkolják", "közérzetjavító"
+        "4. Teleshop, VIP kurzus & Hamis sürgetés (FOMO)": [
+            "csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "csak ebben az adásban", "izzanak a vonalak",
+            "már csak pár darab", "kihagyhatatlan alkalom", "eredeti árra", "iskola rabszolgának", "tudás a legjobb befektetés"
         ],
-        "Kereskedelmi & Aukciós állapot-/ármanipuláció": [
-            "megtekintett állapotban", "idős orvos", "garázsban állt", "indultak érte", "telefonos licitáló", "rekordáron", "elkallódtak a számlák"
+        "5. Aukciós kamulicit & Kereskedelmi rejtett hibák": [
+            "telefonos licitáló", "rekordáron", "történelmi pillanat", "értékálló befektetés", "külföldi gyűjtő",
+            "megtekintett állapotban", "idős orvos", "garázsban állt", "indultak érte", "elkallódtak a számlák", "kopó alkatrész"
         ],
-              "Csoportkényszer & Státuszadó Manipuláció": [
-            "nem vesznek komolyan", "megérdemlem", "élményeket gyűjtünk", "elit kapcsolatrendszer", "a gyerek jövőjén", "mindenki oda megy", "értékálló luxus"
+        "6. Státuszadó, Csoportnyomás & Magániskolai zsarolás": [
+            "nem vesznek komolyan", "másik ligában", "megérdemlem", "csak egyszer élünk", "élményeket gyűjtünk",
+            "mindenki oda megy", "elit kapcsolatrendszer", "állami oktatás összeomlott", "gyerek jövőjén spórolni"
         ],
-
+        "7. Sötét előfizetések & Vissza nem fizetett rokoni kölcsön": [
+            "próbáld ki ingyen", "elveszíted a kedvezményed", "15 munkanapon belül", "jövő hónapig kell",
+            "egyetlen, akire számíthatok", "hát nem segít a család", "neked csak a pénz számít", "kamatostul megadom"
+        ]
     }
 
     if st.button("🔎 Szöveg átvilágítása", type="primary"):
         szoveg_lower = vizsgalt_szoveg.lower()
+        szavak_a_szovegben = re.findall(r'\w+', szoveg_lower)
+
+        # Először ellenőrizzük a pozitív kivételeket
+        talalt_pozitiv = [p for p in POZITIV_KIVETELEK if p in szoveg_lower]
+
         talalatok = []
         osszes_talalat = 0
 
         for kategoria, kulcsszavak in MINTAK.items():
-            megtalalt_szavak = [kw for kw in kulcsszavak if kw in szoveg_lower]
+            megtalalt_szavak = []
+            for kw in kulcsszavak:
+                # 1. Pontos vagy részszavas egyezés
+                if kw in szoveg_lower:
+                    megtalalt_szavak.append(kw)
+                # 2. Körülbelüli egyezés (egyszavas kulcsszavakra)
+                elif " " not in kw and len(kw) >= 4:
+                    kozeliek = difflib.get_close_matches(kw, szavak_a_szovegben, n=1, cutoff=erzekenyseg)
+                    if kozeliek:
+                        megtalalt_szavak.append(f"{kozeliek[0]} (~{kw})")
+                # 3. Körülbelüli egyezés többszavas kifejezésekre (csúszó ablakkal)
+                elif " " in kw:
+                    kw_szavak = kw.split()
+                    n_w = len(kw_szavak)
+                    for i in range(len(szavak_a_szovegben) - n_w + 1):
+                        ablak = " ".join(szavak_a_szovegben[i:i+n_w])
+                        hasonlosag = difflib.SequenceMatcher(None, kw, ablak).ratio()
+                        if hasonlosag >= erzekenyseg:
+                            megtalalt_szavak.append(f"„{ablak}” (~{kw})")
+                            break
+
             if megtalalt_szavak:
                 osszes_talalat += len(megtalalt_szavak)
                 talalatok.append((kategoria, megtalalt_szavak))
 
+        # Ha van pozitív önkéntes megfogalmazás és nincs kényszerítő találat, 0 marad
         manipulacios_index = min(100, osszes_talalat * 18)
 
         col_d1, col_d2 = st.columns([1, 2])
         with col_d1:
             st.metric("Manipulációs Kockázati Index", f"{manipulacios_index} / 100")
-            if manipulacios_index >= 60:
-                st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY: Több klasszikus pszichológiai csapda is azonosítható.")
+            if talalt_pozitiv and manipulacios_index == 0:
+                st.success(f"🕊️ VALÓDI ÖNKÉNTESSÉG: Pozitív, kényszermentes megfogalmazás található benne ({', '.join(talalt_pozitiv)}).")
+            elif manipulacios_index >= 60:
+                st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY: Több klasszikus pszichológiai csapda és szómágia azonosítható.")
             elif manipulacios_index >= 25:
-                st.warning("🟡 KÖZEPES KOCKÁZAT: Gyanús marketing-panelek találhatók benne.")
+                st.warning("🟡 KÖZEPES KOCKÁZAT: Gyanús szómágia-panelek találhatók benne.")
             else:
                 st.success("🟢 ALACSONY KOCKÁZAT: Nem tartalmaz tipikus szürkezónás hívószavakat.")
 
         with col_d2:
             if talalatok:
-                st.markdown("**Azonosított manipulációs technikák:**")
+                st.markdown("**Azonosított szómágia és manipulációs technikák:**")
                 for kat, szavak in talalatok:
-                    st.markdown(f"- **{kat}** → *Talált hívószavak:* `{', '.join(szavak)}`")
+                    st.markdown(f"- **{kat}** → *Találatok:* `{', '.join(szavak)}`")
+            elif talalt_pozitiv:
+                st.info("A szöveg az önkéntes, örömteli adakozást hangsúlyozza, nem alkalmaz félelemkeltést vagy törvényi kényszert.")
             else:
                 st.info("A megadott minták alapján nem találtam tipikus manipulációs kulcsszavakat.")
+
 # --- 3. FÜL: "MEGÉRÉSI" KALKULÁTOR (LOSER VS. ÖTLETGAZDA) ---
 with tab3:
     st.subheader("💸 'Megérési' Kalkulátor: Mennyit bukik a 'Loser' vs. Mennyit nyer az Ötletgazda?")
