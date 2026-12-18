@@ -746,10 +746,6 @@ with tab6:
     with st.expander("📖 Módszertan & Közgazdasági Források (Mire alapozzuk a megtérülési számokat?)"):
         st.markdown("""
         * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** Azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás).
-        * **Státuszszimbólumok (*Nelissen & Meijers, 2011 – Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos állásban csak a tárgyak használtpiaci maradványértéke marad meg.
-    with st.expander("📖 Módszertan & Közgazdasági Források (Mire alapozzuk a megtérülési számokat?)"):
-        st.markdown("""
-        * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** Azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás).
         * **Státuszszimbólumok (*Nelissen & Meijers, 2011 - Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos állásban csak a tárgyak használtpiaci maradványértéke marad meg.
         * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A kutatásokban mért ~2-4%-os éves reálhozam **nyers leütési árakon (jutalékok nélkül)** értendő, és súlyos **túlélési torzítással** terhelt (a divatból kimenő festők eladatlan képei kimaradnak az indexből). Ha levonjuk a **~35-45%-os oda-vissza aukciós jutalékot**, a kamulicit-felárat és az ízlésváltozás kockázatát, a nettó reálhozam gyakran mélyen negatív.
         * **MLM, Unit-Linked & Kuruzslás (*FTC / MNB TKM statisztikák*):** Az MLM-rendszerekbe belépők **99%-a** nettó veszteséggel zár, a magas TKM-es életbiztosítások első 2-3 évét pedig felemészti a kezdeti költségelvonás.
