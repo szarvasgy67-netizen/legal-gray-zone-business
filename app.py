@@ -522,10 +522,11 @@ with tab6:
         "csoportnyomas_nyaralas_sieles": (216, 0),   # 18 évig (amíg a gyerekek felnőnek) minden évben mennek
         "presztizs_maganiskola_buborek": (144, 0),   # 12 évig (általános + gimnázium) fizetik a tandíjat
         "barati_rokoni_vissza_nem_fizetett_kolcson": (60, 0)  # 5 évig reménykedik a visszafizetésben, miközben elúszik a kamat
-      )
+    }
 
     v_col1, v_col2, v_col3 = st.columns(3)
     with v_col1:
+
         id_ev = st.slider("📅 Vizsgált teljes időtáv (év):", min_value=5, max_value=30, value=20, step=1)
     with v_col2:
         alternativ_hozam = st.slider("📈 Alternatív befektetés éves hozama (%):", min_value=3.0, max_value=12.0, value=7.5, step=0.5)
