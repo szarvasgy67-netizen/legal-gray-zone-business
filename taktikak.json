@@ -3,44 +3,89 @@
     "id": "mlm_piramis",
     "nev": "Többszintű hálózati értékesítés (MLM / Ál-piramis)",
     "kategoria": "Közösségi és hálózati manipuláció",
-    "jogi_hatarvonal": "Amíg van mögötte valós termék (pl. túlárazott vitamin vagy tisztítószer), nem minősül illegális piramisjátéknak, hiába származik a bevétel 90%-a a tagtoborzásból.",
-    "pszichologiai_mechanizmus": "Sunk cost fallacy (elsüllyedt költségek csapdája), 'Te vagy a saját főnököd' illúzió, és a sikertelenség áthárítása ('nem akartad eléggé').",
-    "karosultak": "Az alsó szinteken belépő kisbefektetők 95-99%-a pénzt veszít, és tönkreteszi a baráti/családi kapcsolatait.",
+    "jogi_hatarvonal": "Amíg van mögötte valós termék (túlárazott vitamin, kozmetikum, tisztítószer), nem minősül illegális piramisjátéknak, hiába származik a bevétel 90%-a a tagtoborzásból.",
+    "pszichologiai_mechanizmus": "Sunk cost fallacy (elsüllyedt költségek csapdája), 'Te vagy a saját főnököd' illúzió, és a kudarc áthárítása.",
+    "karosultak": "Az alsó szinteken belépő kisbefektetők 95–99%-a pénzt veszít, és tönkreteszi a baráti kapcsolatait.",
     "jogi_kockazat_1_10": 2,
     "moralis_kar_1_10": 9,
-    "tipikus_beveteli_modell": "Kezdőcsomag-eladás + havi kötelező önfogyasztás"
+    "tipikus_beveteli_modell": "Kezdőcsomag-eladás + havi kötelező önfogyasztás",
+    "top_argumentaciok": [
+      "„A munkahelyed a legnagyobb piramisjáték: a főnököd gazdagodik rajtad!” → (Valójában a munkahelyen fix bért kapsz a munkádért, itt viszont te fizetsz azért, hogy dolgozhass.)",
+      "„Csak azért nem sikerült, mert nem akartad eléggé / negatívak a barátaid.” → (A rendszer matematikai hibáját az áldozat önbecsülésére hárítja.)",
+      "„Passzív jövedelem: építsd fel egyszer, és utána a tengerpartról keresel pénzt.” → (A hálózat folyamatos fluktuációja miatt soha nem lehet leállni a toborzással.)",
+      "„Mi nem eladunk, hanem életminőséget és lehetőséget adunk át.” → (Kognitív átkeretezés, hogy ne érezd magad tukmáló ügynöknek.)",
+      "„Nézd meg a gyémánt szintű vezetőt, milyen autóval jár!” → (Túlélési torzítás: az 1 nyertest mutogatják a 10 000 vesztes helyett.)"
+    ],
+    "def_belepo_koltseg": 150000,
+    "def_havi_kiadas": 55000,
+    "def_havi_bevetel": 12000,
+    "def_ebredes_honap": 14,
+    "def_halozat_meret": 2500
   },
   {
     "id": "prosperity_gospel",
     "nev": "Spirituális / Vallási alapú pénzgyűjtés ('Jóléti teológia')",
     "kategoria": "Érzelmi és transzcendens kizsákmányolás",
     "jogi_hatarvonal": "Az önkéntes adományozás és a vallásszabadság védelme alatt áll. Nem ígér szerződéses megtérülést, így nem minősül csalásnak.",
-    "pszichologiai_mechanizmus": "Bűntudatkeltés, isteni jutalom ígérete ('ha adsz, tízszeresen kapod vissza'), közösségi nyomás.",
-    "karosultak": "Kiszolgáltatott, beteg vagy reményvesztett emberek, akik az utolsó megtakarításukat adják oda.",
+    "pszichologiai_mechanizmus": "Bűntudatkeltés, isteni jutalom ígérete, transzcendens félelem.",
+    "karosultak": "Kiszolgáltatott, beteg vagy reményvesztett emberek, akik a megtakarításaikat adják oda.",
     "jogi_kockazat_1_10": 1,
     "moralis_kar_1_10": 10,
-    "tipikus_beveteli_modell": "Adómentes adományok, tized, 'gyógyító' rendezvények"
+    "tipikus_beveteli_modell": "Adómentes adományok, tized, 'gyógyító' rendezvények",
+    "top_argumentaciok": [
+      "„Vess magot a hitből: amit most adsz, azt Isten tízszeresen adja vissza!” → (Szerencsejáték-mechanizmus transzcendens köntösben.)",
+      "„Ha nem gyógyultál meg / nem lettél gazdag, még nem volt elég erős a hited (és az adományod).” → (Visszamenőleges önigazolás: az áldozat a hibás, ha nem működik.)",
+      "„A pénz csak eszköz Isten művéhez, ne ragaszkodj az anyagiakhoz!” → (Miközben a vezető magánrepülővel jár.)",
+      "„Aki megkérdőjelezi a vezetőt, az Isten felkentje ellen támad.” → (Kritikai gondolkodás teljes blokkolása félelemmel.)"
+    ],
+    "def_belepo_koltseg": 50000,
+    "def_havi_kiadas": 40000,
+    "def_havi_bevetel": 0,
+    "def_ebredes_honap": 36,
+    "def_halozat_meret": 4000
+  },
+  {
+    "id": "fake_guru_course",
+    "nev": "'Gazdagodj meg gyorsan' mentorprogramok és VIP kurzusok",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Oktatási szolgáltatásként számlázzák, az apróbetűs részben pedig szerepel, hogy 'nincs garancia az eredményre'.",
+    "pszichologiai_mechanizmus": "FOMO (kimaradástól való félelem), bérelt luxusautókkal demonstrált hamis tekintély.",
+    "karosultak": "Pénzügyi nehézségekkel küzdő fiatalok és pályakezdők.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Ingyenes webinárium -> 400–800 ezer Ft-os 'VIP' mentorálás",
+    "top_argumentaciok": [
+      "„Az iskola csak rabszolgának képez ki, én megtanítom az igazi pénzcsinálást.” → (Intézményellenes lázadásra építő bizalomépítés.)",
+      "„Csak ma éjfélig él a 70%-os kedvezmény, utána örökre bezárjuk a kapukat!” → (Mesterséges sürgetés, hogy ne legyen időd utánanézni.)",
+      "„Ha nincs rá 500 ezer forintod, pont azért kell kifizetned, hogy kitörj a csóróságból.” → (Kölcsönfelvételre és eladósodásra buzdítás.)",
+      "„A tudás a legjobb befektetés, amit senki nem vehet el tőled.” → (Közhely, amivel bármilyen túlárazott PDF-et el lehet adni.)"
+    ],
+    "def_belepo_koltseg": 450000,
+    "def_havi_kiadas": 30000,
+    "def_havi_bevetel": 5000,
+    "def_ebredes_honap": 6,
+    "def_halozat_meret": 1200
   },
   {
     "id": "dark_patterns_sub",
     "nev": "Sötét mintázatok és lemondhatatlan előfizetések (Roach Motel)",
     "kategoria": "Digitális és szerződéses csapdák",
-    "jogi_hatarvonal": "A felhasználó rákattintott az ÁSZF-re. A feliratkozás 1 kattintás, a lemondáshoz viszont postai levél vagy telefonos ügyfélszolgálat kell.",
+    "jogi_hatarvonal": "A felhasználó elfogadta az ÁSZF-et. A belépés 1 kattintás, a lemondáshoz postai levél vagy hosszas ügyfélszolgálati procedúra kell.",
     "pszichologiai_mechanizmus": "Döntési fáradtság, rejtett opt-out jelölőnégyzetek, halogatás kihasználása.",
     "karosultak": "Átlagfogyasztók, akik hónapokig fizetnek nem használt szolgáltatásokért.",
     "jogi_kockazat_1_10": 3,
     "moralis_kar_1_10": 7,
-    "tipikus_beveteli_modell": "Automatikusan megújuló próbaidőszakok"
-  },
-  {
-    "id": "fake_guru_course",
-    "nev": "'Gazdagodj meg gyorsan' mentorprogramok és mesterkurzusok",
-    "kategoria": "Információs aszimmetria",
-    "jogi_hatarvonal": "Oktatási szolgáltatásként számlázzák, az apróbetűs részben pedig szerepel, hogy 'nincs garancia az eredményre'.",
-    "pszichologiai_mechanizmus": "FOMO (kimaradástól való félelem), bérelt luxusautókkal demonstrált hamis tekintély.",
-    "karosultak": "Pénzügyi nehézségekkel küzdő fiatalok és vállalkozni vágyók.",
-    "jogi_kockazat_1_10": 2,
-    "moralis_kar_1_10": 8,
-    "tipikus_beveteli_modell": "Ingyenes webinárium -> 500 ezer Ft-os 'VIP' kurzus"
+    "tipikus_beveteli_modell": "Automatikusan megújuló 'ingyenes' próbaidőszakok",
+    "top_argumentaciok": [
+      "„Próbáld ki 30 napig teljesen ingyen! (Bankkártyaadatok megadása kötelező)” → (A feledékenység monetizálása.)",
+      "„Biztosan le akarod mondani? Ezzel elveszíted az összes VIP kedvezményedet!” → (Confirmshaming / veszteségkerülés aktiválása.)",
+      "„A lemondási kérelmét rögzítettük, kollégánk 15 munkanapon belül telefonon keresi.” → (Időhúzás a következő számlázási ciklusig.)"
+    ],
+    "def_belepo_koltseg": 0,
+    "def_havi_kiadas": 8900,
+    "def_havi_bevetel": 0,
+    "def_ebredes_honap": 11,
+    "def_halozat_meret": 50000
   }
 ]
+
