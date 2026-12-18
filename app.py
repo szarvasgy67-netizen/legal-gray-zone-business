@@ -3,26 +3,197 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import json
-import os
 
 st.set_page_config(page_title="Legális Szürkezóna & Manipuláció-Detektor", page_icon="⚖️", layout="wide")
 
-DATA_FILE = "taktikak.json"
-
-def load_data():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
+DEFAULT_TAKTIKAK = [
+  {
+    "id": "mlm_piramis",
+    "nev": "Többszintű hálózati értékesítés (MLM / Ál-piramis)",
+    "kategoria": "Közösségi és hálózati manipuláció",
+    "jogi_hatarvonal": "Amíg van mögötte valós termék (túlárazott vitamin, kozmetikum, tisztítószer), nem minősül illegális piramisjátéknak, hiába származik a bevétel 90%-a a tagtoborzásból.",
+    "pszichologiai_mechanizmus": "Sunk cost fallacy (elsüllyedt költségek csapdája), 'Te vagy a saját főnököd' illúzió, és a kudarc áthárítása.",
+    "karosultak": "Az alsó szinteken belépő kisbefektetők 95–99%-a pénzt veszít, és tönkreteszi a baráti kapcsolatait.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 9,
+    "tipikus_beveteli_modell": "Kezdőcsomag-eladás + havi kötelező önfogyasztás",
+    "top_argumentaciok": [
+      "„A munkahelyed a legnagyobb piramisjáték: a főnököd gazdagodik rajtad!” → (Valójában a munkahelyen fix bért kapsz a munkádért, itt viszont te fizetsz azért, hogy dolgozhass.)",
+      "„Csak azért nem sikerült, mert nem akartad eléggé / negatívak a barátaid.” → (A rendszer matematikai hibáját az áldozat önbecsülésére hárítja.)",
+      "„Passzív jövedelem: építsd fel egyszer, és utána a tengerpartról keresel pénzt.” → (A hálózat folyamatos fluktuációja miatt soha nem lehet leállni a toborzással.)",
+      "„Mi nem eladunk, hanem életminőséget és lehetőséget adunk át.” → (Kognitív átkeretezés, hogy ne érezd magad tukmáló ügynöknek.)",
+      "„Nézd meg a gyémánt szintű vezetőt, milyen autóval jár!” → (Túlélési torzítás: az 1 nyertest mutogatják a 10 000 vesztes helyett.)"
+    ],
+    "def_belepo_koltseg": 150000, "def_havi_kiadas": 55000, "def_havi_bevetel": 12000, "def_ebredes_honap": 14, "def_halozat_meret": 2500
+  },
+  {
+    "id": "prosperity_gospel",
+    "nev": "Spirituális / Vallási alapú pénzgyűjtés ('Jóléti teológia')",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "Az önkéntes adományozás és a vallásszabadság védelme alatt áll. Nem ígér szerződéses megtérülést, így nem minősül csalásnak.",
+    "pszichologiai_mechanizmus": "Bűntudatkeltés, isteni jutalom ígérete, transzcendens félelem.",
+    "karosultak": "Kiszolgáltatott, beteg vagy reményvesztett emberek, akik a megtakarításaikat adják oda.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 10,
+    "tipikus_beveteli_modell": "Adómentes adományok, tized, 'gyógyító' rendezvények",
+    "top_argumentaciok": [
+      "„Vess magot a hitből: amit most adsz, azt Isten tízszeresen adja vissza!” → (Szerencsejáték-mechanizmus transzcendens köntösben.)",
+      "„Ha nem gyógyultál meg / nem lettél gazdag, még nem volt elég erős a hited (és az adományod).” → (Visszamenőleges önigazolás: az áldozat a hibás, ha nem működik.)",
+      "„A pénz csak eszköz Isten művéhez, ne ragaszkodj az anyagiakhoz!” → (Miközben a vezető magánrepülővel jár.)",
+      "„Aki megkérdőjelezi a vezetőt, az Isten felkentje ellen támad.” → (Kritikai gondolkodás teljes blokkolása félelemmel.)"
+    ],
+    "def_belepo_koltseg": 50000, "def_havi_kiadas": 40000, "def_havi_bevetel": 0, "def_ebredes_honap": 36, "def_halozat_meret": 4000
+  },
+  {
+    "id": "pasztori_sugallat_isteni_akarat",
+    "nev": "Spirituális tekintély-manipuláció ('Isten azt helyezte a szívemre...')",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "Nem történik közvetlen fenyegetés vagy szerződéses kényszerítés. A vezető csak 'isteni sugallatként' fogalmazza meg az anyagi elvárást, így a hívek formálisan 'szabad akaratukból' fizetnek.",
+    "pszichologiai_mechanizmus": "Tekintélyelvűség (Isten földi szócsövének szerepe), bűntudat és engedetlenségtől való félelem, csoportnyomás.",
+    "karosultak": "Hívő közösségek tagjai, akik a kötelező tizeden felül is erejükön felül adakoznak.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 9,
+    "tipikus_beveteli_modell": "Tizeden felüli 'célzott adományok', építési alapok, 'prófétai' gyűjtések",
+    "top_argumentaciok": [
+      "„Imádkoztam a gyülekezetért, és az Úr azt helyezte a szívemre, hogy most 20 embernek kell áldozatot hoznia!” → (A vezető saját pénzügyi igényét Isten parancsaként csomagolja be.)",
+      "„Nem én kérem ezt tőled, hanem Isten teszi próbára az engedelmességedet.” → (A személyes felelősség áthárítása a transzcendensre.)",
+      "„A tized csak a kötelesség, az igazi áldás a tizeden felüli 'vetésnél' kezdődik!” → (Folyamatos emelése a tétnek, hogy soha ne érezd elégnek, amit adtál.)",
+      "„Ne a józan eszedre és a bankszámládra nézz, hanem hitből cselekedj!” → (A racionális pénzügyi önvédelem bűnként való beállítása.)"
+    ],
+    "def_belepo_koltseg": 30000, "def_havi_kiadas": 50000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 1500
+  },
+  {
+    "id": "biorezonancia_alternativ_diagnosztika",
+    "nev": "Biorezonancia és áltudományos 'állapotfelmérő' készülékek",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "A szerződésben és a lelet alján apróbetűvel szerepel, hogy 'nem minősül orvostechnikai eszköznek / orvosi diagnózisnak, csak közérzetjavító energetikai mérés'. Így nem valósul meg a kuruzslás tényállása.",
+    "pszichologiai_mechanizmus": "Barnum-hatás (mindenkire igaz tünetek), fehérköpeny-szindróma, félelemkeltés nem létező 'nehézfém-terheléssel' vagy 'parazitákkal'.",
+    "karosultak": "Krónikus fájdalommal vagy szorongással küzdő betegek, akik az orvosi kivizsgálás helyett hagynak ott tízezreket havonta.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 9,
+    "tipikus_beveteli_modell": "30–50 ezer Ft-os 'teljes testelemzés' -> havi 80–150 ezer Ft-os 'harmonizáló' kúrák és túlárazott cseppek",
+    "top_argumentaciok": [
+      "„A gép sejtszinten látja az energetikai blokkokat, évekkel azelőtt, hogy a laborvizsgálat kimutatná!” → (Tudományosan igazolhatatlan állítás, amivel megelőzik a kontrollvizsgálatot.)",
+      "„A hagyományos orvoslás csak a tüneteket nyomja el, mi a valódi, lelki és energetikai okot szüntetjük meg.” → (Bizalomrombolás a bizonyítékokon alapuló orvoslással szemben.)",
+      "„Most indult be a méregtelenítés, a rosszullét csak átmeneti 'gyógyulási krízis'.” → (Ha rosszabbul leszel a kezeléstől, azt is a módszer sikerének állítják be.)",
+      "„Ez nem orvosi kezelés, hanem állapotfelmérés (lásd az apróbetűs részt).” → (Azonnali jogi hátraarc, ha számonkérik rajtuk a téves diagnózist.)"
+    ],
+    "def_belepo_koltseg": 45000, "def_havi_kiadas": 95000, "def_havi_bevetel": 0, "def_ebredes_honap": 10, "def_halozat_meret": 1800
+  },
+  {
+    "id": "csodaszerek_anekdotikus_gyogyitas",
+    "nev": "Csodaszerek és 'ismerősöm meggyógyult' típusú egészségügyi átverések",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "Étrend-kiegészítőként regisztrálják őket (amihez nem kell klinikai hatásosságot bizonyítani), a gyógyhatást pedig nem a cég állítja hivatalosan, hanem 'elégedett vásárlók' és zárt Facebook-csoportok.",
+    "pszichologiai_mechanizmus": "Kétségbeesés-kihasználás, anekdotikus bizonyítás ('az unokatestvéremnek eltűnt tőle a daganata'), összeesküvés-elméletek ('a gyógyszerlobbi eltitkolja').",
+    "karosultak": "Súlyos, akár daganatos vagy autoimmun betegséggel küzdő emberek, akik a valódi terápiát halogatják vagy elhagyják.",
+    "jogi_kockazat_1_10": 3,
+    "moralis_kar_1_10": 10,
+    "tipikus_beveteli_modell": "Filléres hatóanyagú kapszulák / elixírek eladása 40–100 ezer Ft-os havi csomagokban",
+    "top_argumentaciok": [
+      "„Az egyik ismerősömnek a 4. stádiumú daganata / hepatitis C fertőzése is eltűnt tőle 3 hónap alatt!” → (Ellenőrizhetetlen anekdota, ami elhallgatja a párhuzamos orvosi kezelést.)",
+      "„A gyógyszergyáraknak nem érdekük, hogy meggyógyulj, ezért tiltják és támadják ezt a természetes kivonatot.” → (Mártírszerep felvétele a bizonyítékok hiányának elfedésére.)",
+      "„Klinikai tesztek azért nincsenek, mert ez ősi természetes formula, nem fizettük le a hatóságokat.” → (A biztonságossági vizsgálatok megkerülésének ideológiája.)",
+      "„Nincs veszítenivalód, egy próbát megér!” → (Valójában az időveszteség és a valódi terápia elhagyása életveszélyes.)"
+    ],
+    "def_belepo_koltseg": 80000, "def_havi_kiadas": 120000, "def_havi_bevetel": 0, "def_ebredes_honap": 9, "def_halozat_meret": 3000
+  },
+  {
+    "id": "aukcios_armanipulacio",
+    "nev": "Műtárgy- és festményaukciós ármanipuláció (Kamulicit & 'Árcsinálás')",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Az aukciósház szabályzata szerint a kikiáltó a beadó megbízásából a limitárig maga is licitálhat ('chandelier bidding'). Utólag nem bizonyítható, hogy egy telefonos licitáló valódi vevő volt-e.",
+    "pszichologiai_mechanizmus": "Társas bizonyíték ('ha más ennyit ad érte, biztosan ennyit ér'), versenyszellem-indukció, presztízs- és státuszféltés.",
+    "karosultak": "Műtárgybefektetők és gyűjtők, akik a mesterségesen felpumpált 'rekordárak' alapján vásárolnak túlárazott képeket.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "20–25%-os vevői + eladói jutalék a felvert leütési árból, valamint saját készlet felértékelése",
+    "top_argumentaciok": [
+      "„A telefonos licitáló tartja az árat, megadja Ön a következőt?” → (Sokszor nincs valódi vevő a vonal túlsó végén, csak a vevő ingerküszöbéig húzzák fel az árat.)",
+      "„Ez a művész most rekordáron kelt el, történelmi pillanat!” → ('Árcsináló' kamuleütés: a ház saját maga vagy egy strómanja üti le a képet, hogy az életmű többi darabját drágábban lehessen eladni.)",
+      "„A műtárgy mindig értékálló befektetés, nem eszi meg az infláció.” → (A másodpiacon az aukciós jutalékok miatt gyakran töredékéért sem eladható.)",
+      "„Két külföldi gyűjtő is élénken érdeklődik a tétel iránt.” → (Ellenőrizhetetlen FOMO-keltés a licitálókban.)"
+    ],
+    "def_belepo_koltseg": 3500000, "def_havi_kiadas": 0, "def_havi_bevetel": 0, "def_ebredes_honap": 36, "def_halozat_meret": 300
+  },
+  {
+    "id": "rejtett_hibak_kereskedelem",
+    "nev": "Elhallgatott rejtett hibák és kozmetikázott áruk (Használtautó & Kereskedelem)",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "A szerződésbe beleírják, hogy 'megtekintett, kipróbált állapotban', vagy bizományosként / magánszemélyként értékesítenek. A vevőre hárítják a bizonyítási terhet.",
+    "pszichologiai_mechanizmus": "Időnyomás ('már úton van egy másik vevő'), bizalomépítő barátkozás, kognitív disszonancia.",
+    "karosultak": "Átlagfogyasztók, családok, akik megtakarításaikból vásárolnak autót, gépet vagy ingatlant.",
+    "jogi_kockazat_1_10": 3,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Hibás termék olcsó felvásárlása -> minimális esztétikai elfedés -> piaci csúcsáron történő eladás",
+    "top_argumentaciok": [
+      "„Idős orvos / nyugdíjas házaspár használta, csak garázsban állt.” → (Klasszikus érzelmi altatás a műszaki állapot ellenőrzése helyett.)",
+      "„Most volt nagyszervizen, csak a számlák sajnos elkallódtak.” → (Ellenőrizhetetlen állítás, amivel megspórolják a valós karbantartást.)",
+      "„Egy órát tudom tartani, mert már indultak érte vidékről kp-val.” → (Mesterséges sürgetés, hogy ne vidd el független átvizsgálásra.)",
+      "„Kopó alkatrész / használatból eredő jelenség, erre nem vonatkozik a szavatosság.” → (A jogi felelősség azonnali lerázása a hiba jelentkezésekor.)"
+    ],
+    "def_belepo_koltseg": 2800000, "def_havi_kiadas": 45000, "def_havi_bevetel": 0, "def_ebredes_honap": 8, "def_halozat_meret": 450
+  },
+  {
+    "id": "teleshop_ekszer_tv_surgetes",
+    "nev": "Teleshop és ékszer-show tukmálás (Mesterséges leárazás & Visszaszámláló)",
+    "kategoria": "Digitális és szerződéses csapdák",
+    "jogi_hatarvonal": "Az 'eredeti ár' egy fiktív referenciaár, így a '40–70%-os kedvezmény' formálisan igaznak tűnik. A készlethiány-szimuláció nehezen ellenőrizhető élő adásban.",
+    "pszichologiai_mechanizmus": "Visszaszámláló óra okozta pánik, horgonyzás-hatás (Anchoring), magányos nézők paraszociális kötődése a műsorvezetőhöz.",
+    "karosultak": "Idősebb, magányos tévénézők, akik tömeggyártott, filléres bizsukat vagy silány eszközöket vesznek meg sokszoros áron.",
+    "jogi_kockazat_1_10": 3,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Filléres nagykereskedelmi áru eladása 10–20-szoros árréssel + emelt díjas hívásdíjak",
+    "top_argumentaciok": [
+      "„Csak ma este, csak ebben az adásban vágtuk le az árát 40%-kal, utána visszamegy az eredeti árra!” → (Az 'eredeti áron' soha senki nem vette meg, a leárazott ár is többszöröse a piaci értéknek.)",
+      "„Már csak 3 darab maradt a raktáron, izzanak a vonalak, azonnal tárcsázzon!” → (Mesterséges hiányérzet-keltés, hogy ne legyen időd rákeresni az interneten a termék valódi árára.)",
+      "„Ez nem csak egy ékszer, hanem egy generációkon át öröklődő befektetés!” → (Valójában aranyozott réz vagy szintetikus kő, aminek a használtpiaci értéke nulla.)",
+      "„A szerkesztőm most szól a fülemre, hogy még 2 percet kaptunk!” → (Színészi dramaturgia a döntési kontroll kikapcsolására.)"
+    ],
+    "def_belepo_koltseg": 65000, "def_havi_kiadas": 35000, "def_havi_bevetel": 0, "def_ebredes_honap": 8, "def_halozat_meret": 4500
+  },
+  {
+    "id": "fake_guru_course",
+    "nev": "'Gazdagodj meg gyorsan' mentorprogramok és VIP kurzusok",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Oktatási szolgáltatásként számlázzák, az apróbetűs részben pedig szerepel, hogy 'nincs garancia az eredményre'.",
+    "pszichologiai_mechanizmus": "FOMO (kimaradástól való félelem), bérelt luxusautókkal demonstrált hamis tekintély.",
+    "karosultak": "Pénzügyi nehézségekkel küzdő fiatalok és pályakezdők.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Ingyenes webinárium -> 400–800 ezer Ft-os 'VIP' mentorálás",
+    "top_argumentaciok": [
+      "„Az iskola csak rabszolgának képez ki, én megtanítom az igazi pénzcsinálást.” → (Intézményellenes lázadásra építő bizalomépítés.)",
+      "„Csak ma éjfélig él a 70%-os kedvezmény, utána örökre bezárjuk a kapukat!” → (Mesterséges sürgetés, hogy ne legyen időd utánanézni.)",
+      "„Ha nincs rá 500 ezer forintod, pont azért kell kifizetned, hogy kitörj a csóróságból.” → (Kölcsönfelvételre és eladósodásra buzdítás.)",
+      "„A tudás a legjobb befektetés, amit senki nem vehet el tőled.” → (Közhely, amivel bármilyen túlárazott PDF-et el lehet adni.)"
+    ],
+    "def_belepo_koltseg": 450000, "def_havi_kiadas": 30000, "def_havi_bevetel": 5000, "def_ebredes_honap": 6, "def_halozat_meret": 1200
+  },
+  {
+    "id": "dark_patterns_sub",
+    "nev": "Sötét mintázatok és lemondhatatlan előfizetések (Roach Motel)",
+    "kategoria": "Digitális és szerződéses csapdák",
+    "jogi_hatarvonal": "A felhasználó elfogadta az ÁSZF-et. A belépés 1 kattintás, a lemondáshoz postai levél vagy hosszas ügyfélszolgálati procedúra kell.",
+    "pszichologiai_mechanizmus": "Döntési fáradtság, rejtett opt-out jelölőnégyzetek, halogatás kihasználása.",
+    "karosultak": "Átlagfogyasztók, akik hónapokig fizetnek nem használt szolgáltatásokért.",
+    "jogi_kockazat_1_10": 3,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Automatikusan megújuló 'ingyenes' próbaidőszakok",
+    "top_argumentaciok": [
+      "„Próbáld ki 30 napig teljesen ingyen! (Bankkártyaadatok megadása kötelező)” → (A feledékenység monetizálása.)",
+      "„Biztosan le akarod mondani? Ezzel elveszíted az összes VIP kedvezményedet!” → (Confirmshaming / veszteségkerülés aktiválása.)",
+      "„A lemondási kérelmét rögzítettük, kollégánk 15 munkanapon belül telefonon keresi.” → (Időhúzás a következő számlázási ciklusig.)"
+    ],
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 8900, "def_havi_bevetel": 0, "def_ebredes_honap": 11, "def_halozat_meret": 50000
+  }
+]
 
 if "taktikak" not in st.session_state:
-    st.session_state["taktikak"] = load_data()
+    st.session_state["taktikak"] = DEFAULT_TAKTIKAK.copy()
 
 st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
-st.markdown("""
-Ez az alkalmazás olyan üzleti, spirituális és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, 
-mégis **teljesen legálisak** maradnak a jogi kiskapuk és a pszichológiai manipuláció miatt.
-""")
+st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📚 Katalógus & Kedvenc Érveik",
@@ -53,40 +224,34 @@ with tab1:
 
                 st.markdown("---")
                 st.markdown("**🗣️ Kedvenc argumentációik (Top érvek és a valódi jelentésük):**")
-                ervelesek = row.get("top_argumentaciok", [])
-                for erv in ervelesek:
+                for erv in row.get("top_argumentaciok", []):
                     st.markdown(f"- {erv}")
 
 # --- 2. FÜL: ÉLŐ MANIPULÁCIÓ-DETEKTOR ---
 with tab2:
     st.subheader("🔍 Élő Szövegelemző & Manipuláció-Detektor")
-    st.markdown("Illessz be ide egy gyanús toborzó üzenetet, reklámszöveget, e-mailt vagy prédikációt, és a motor megkeresi benne a tipikus manipulatív paneleket!")
-
     minta_szoveg = (
-        "Szia! Nem akarlak zavarni, de eszembe jutottál! Egy olyan exkluzív projektben vagyok benne, "
-        "amivel 6 hónap alatt elérheted az anyagi függetlenséget és a passzív jövedelmet. "
-        "A munkahelyed a legnagyobb piramisjáték, itt viszont a saját főnököd lehetsz! "
-        "Csak ma éjfélig tudok még 2 embert bevenni a mentorprogramba, utána bezárul a kapu. "
-        "Ha nem lépsz most, 5 év múlva is ugyanott leszel, ahol most!"
+        "Szia! Csak ma este, csak ebben az adásban vágtuk le az árát 40%-kal! "
+        "Már izzanak a vonalak, egy idős orvos használta, csak garázsban állt, de már indultak érte vidékről. "
+        "Az Úr azt helyezte a szívemre, hogy ez sejtszinten oldja az energetikai blokkokat, és passzív jövedelmet hoz!"
     )
-
-    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=160)
+    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=140)
 
     MINTAK = {
-        "Hamis sürgetés / FOMO (Mesterséges határidő)": [
-            "csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "korlátozott számú", "most vagy soha", "lemaradsz"
+        "Hamis sürgetés / FOMO & Teleshop pánikkeltés": [
+            "csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "csak ebben az adásban", "izzanak a vonalak", "már csak pár darab", "kihagyhatatlan alkalom"
         ],
         "Passzív jövedelem / Könnyű meggazdagodás ígérete": [
-            "passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "aludj és keress", "garantált", "tízszeresen"
+            "passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "garantált", "tízszeresen", "értékálló befektetés"
         ],
-        "Bűntudatkeltés / Az áldozat hibáztatása": [
-            "nem akarod eléggé", "kifogások", "negatív", "hit kérdése", "szűk látókörű", "ugyanott leszel", "rabszolga"
+        "Spirituális tekintély & Bűntudatkeltés": [
+            "szívemre helyezte", "engedelmesség", "áldozatot hozni", "ne a bankszámládra nézz", "nem akarod eléggé", "hit kérdése", "prófétai"
         ],
-        "Exkluzivitás / Hamis bizalomépítés (Love bombing)": [
-            "eszembe jutottál", "exkluzív", "kiválasztott", "titkos módszer", "benne vagy a belső körben", "család vagyunk"
+        "Áltudományos & Egészségügyi manipuláció": [
+            "sejtszinten", "gyógyszerlobbi", "energetikai blokk", "méregtelenítés", "ismerősöm meggyógyult", "mellékhatások nélkül", "eltitkolják", "közérzetjavító"
         ],
-        "Kognitív átkeretezés (A termék/pénz elkendőzése)": [
-            "nem eladunk", "lehetőséget adunk", "vess magot", "életminőség", "befektetés önmagadba", "mentorprogram"
+        "Kereskedelmi & Aukciós állapot-/ármanipuláció": [
+            "megtekintett állapotban", "idős orvos", "garázsban állt", "indultak érte", "telefonos licitáló", "rekordáron", "elkallódtak a számlák"
         ]
     }
 
@@ -143,7 +308,6 @@ with tab3:
         otletgazda_reszesedes = st.slider("Ötletgazda(k) tiszta haszonkulcsa a befizetéseken (%):", min_value=10, max_value=95, value=65)
         jogvedelmi_koltseg = st.number_input("Ügyvédek, PR és 'jótékonysági' mosdatás éves költsége (M Ft):", min_value=0, max_value=500, value=15)
 
-    # Számítások
     havi_netto_buko = havi_kiadas - havi_bevetel
     eves_loser_veszteseg = belepo_dij + (havi_netto_buko * min(12, ebredes_honap))
     teljes_loser_veszteseg = belepo_dij + (havi_netto_buko * ebredes_honap)
@@ -159,7 +323,6 @@ with tab3:
     m3.metric("Rendszer teljes bevétele", f"{osszes_befolyt_penz / 1_000_000:,.1f} M Ft".replace(",", " "))
     m4.metric("Ötletgazda(k) tiszta profitja", f"+{otletgazda_netto_nyeresege / 1_000_000:,.1f} M Ft".replace(",", " "), delta="Teljesen legális haszon")
 
-    # Kumulatív görbe az ébredésig
     honapok = list(range(0, ebredes_honap + 1))
     loser_egyenleg = [-belepo_dij - (havi_netto_buko * h) for h in honapok]
     otletgazda_egyenleg_m = [((halozat_meret * (belepo_dij + havi_kiadas * h) * (otletgazda_reszesedes / 100.0)) / 1_000_000) for h in honapok]
@@ -250,7 +413,7 @@ with tab5:
 
     json_str = json.dumps(st.session_state["taktikak"], ensure_ascii=False, indent=2)
     st.download_button(
-        label="📥 Frissített taktikak.json letöltése (GitHub frissítéshez)",
+        label="📥 Frissített taktikak.json letöltése",
         data=json_str,
         file_name="taktikak.json",
         mime="application/json"
