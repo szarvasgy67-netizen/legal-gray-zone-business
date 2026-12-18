@@ -281,7 +281,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 REJTO_PAJZS = {
     "mlm_piramis": "„Nem vesztettem el a megtakarításomat, hanem vettem belőle egy háromszázötvenezer forintos vitamin-készletet és egy életre szóló emberismeretet – a barátaim meg amúgy is csak hátráltattak volna a jachtom megvásárlásában.”",
     "prosperity_gospel": "„Az égiek nem bankautomaták, kérem: ha most elvitték az utolsó húszezresemet is, az csak azért van, mert odafent épp egy nagyobb kamatú égi kötvényt állítanak ki a nevemre.”",
-    "pasztori_sugallat_isteni_akarat": "„Én a pénzt közvetlenül a Teremtőnek utaltam; ha a főtisztelendő úr közben vett belőle egy terepjárót, az már az ő elszámolási gondja lesz a túlvilágon.”",
+    "pasztori_sugallat_isteni_akarat": "„Én a pénzt közvetlenül a Teremtőnek utaltam; ha a Szolgálati Ajándék közben vett belőle egy villát, az már az ő elszámolási gondja lesz a túlvilágon.”",
     "biorezonancia_alternativ_diagnosztika": "„A körzeti orvos szerint kutya bajom, de a villogó műszer ötvenezerért kimutatta a sarki fény okozta auratörést – ha nem járok ide havonta, már rég elvitt volna a huzat.”",
     "csodaszerek_anekdotikus_gyogyitas": "„Ha javultam tőle, az a cseppek csodája; ha meg rosszabbul lettem, az csak a méregtelenítés diadala – ilyen biztosra még a lóversenyen sem lehet fogadni!”",
     "aukcios_armanipulacio": "„Kérem, én nem buktam rajta kétmilliót, hanem mecénássá nemesedtem: a kép ott lóg a falon, és a dédunokáim idejében majd biztosan felébred a műértő közönség.”",
