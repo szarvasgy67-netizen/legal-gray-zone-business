@@ -220,7 +220,7 @@ DEFAULT_TAKTIKAK = [
       "„Nem tárgyakat gyűjtünk, hanem élményeket, az emlékeinket senki nem veheti el!” → (Kognitív átkeretezés, amivel bármilyen túlárazott luxusút megindokolható.)",
       "„Ha már elmegyünk, ne spóroljunk, legyen all-inclusive 5 csillag, egész évben ezért dolgoztunk!” → (A mértéktartás megbélyegzése.)"
     ],
-    "def_belepo_koltseg": 0, "def_havi_kiadas": 150000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 20000
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 150000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 20000
   },
   {
     "id": "presztizs_maganiskola_buborek",
