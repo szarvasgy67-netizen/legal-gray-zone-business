@@ -195,13 +195,15 @@ if "taktikak" not in st.session_state:
 st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
 st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "📚 Katalógus & Kedvenc Érveik",
     "🔍 Élő Manipuláció-Detektor",
     "💸 'Megérési' Kalkulátor (Loser vs. Ötletgazda)",
     "📊 Jogi vs. Morális Mátrix",
-    "➕ Új Taktika Hozzáadása"
+    "➕ Új Taktika Hozzáadása",
+    "📉 Vagyonrombolási Rangsor"
 ])
+
 
 df = pd.DataFrame(st.session_state["taktikak"])
 
@@ -422,3 +424,94 @@ with tab5:
         file_name="taktikak.json",
         mime="application/json"
     )
+# --- 6. FÜL: VAGYONROMBOLÁSI RANGSOR & ALTERNATÍV VAGYON KALKULÁTOR ---
+with tab6:
+    st.subheader("📉 Háztartási Vagyonrombolási Rangsor (Ébredési Csúszkával)")
+    st.markdown("""
+    Állítsd be az **„Ébredési időt” (hónap)**, a **vizsgált időtávot** és az **alternatív befektetési hozamot**! 
+    A modell kiszámolja, mekkora **nettó vagyonkiesést** szenved el a háztartás, ha a csapdában töltött hónapok alatt 
+    kifizetett pénzt inkább befektette volna a teljes időtáv végéig.
+    """)
+
+    v_col1, v_col2, v_col3 = st.columns(3)
+    with v_col1:
+        ebredes_honap_rangsor = st.slider(
+            "⏱️ Hány hónapig tart, mire 'felébred' (kiszáll)?",
+            min_value=1, max_value=240, value=24, step=1,
+            help="Ennyi hónapig fizeti a havi kiadásokat, utána kiszáll, de az addig elbukott pénz hozama a teljes időtáv végéig hiányzik."
+        )
+    with v_col2:
+        id_ev = st.slider(
+            "📅 Vizsgált teljes időtáv (év):",
+            min_value=5, max_value=30, value=15, step=1
+        )
+    with v_col3:
+        alternativ_hozam = st.slider(
+            "📈 Alternatív befektetés éves hozama (%):",
+            min_value=3.0, max_value=12.0, value=7.5, step=0.5,
+            help="Pl. 7.5% = diverzifikált részvény/állampapír portfólió hosszú távú átlaga."
+        )
+
+    use_custom_awakening = st.checkbox(
+        "Minden modellre az fenti csúszkán beállított ébredési időt alkalmazza (ha kikapcsolod, az egyes modellek saját alapértelmezett idejével számol)",
+        value=True
+    )
+
+    r_havi = (alternativ_hozam / 100.0) / 12.0
+    honapok_ossz = id_ev * 12
+
+    rangsor_adatok = []
+    for item in st.session_state["taktikak"]:
+        belepo = float(item.get("def_belepo_koltseg", 0))
+        havi_netto = max(0.0, float(item.get("def_havi_kiadas", 0)) - float(item.get("def_havi_bevetel", 0)))
+        aktiv_ebredes = ebredes_honap_rangsor if use_custom_awakening else int(item.get("def_ebredes_honap", 12))
+
+        vagyon = belepo
+        befizetett_toke = belepo
+        for h in range(1, honapok_ossz + 1):
+            vagyon = vagyon * (1 + r_havi)
+            if h <= aktiv_ebredes:
+                vagyon += havi_netto
+                befizetett_toke += havi_netto
+
+        elmaradt_hozam = vagyon - befizetett_toke
+        rangsor_adatok.append({
+            "Modell": item["nev"],
+            "Kategória": item["kategoria"],
+            "Csapdában töltött idő (hó)": min(aktiv_ebredes, honapok_ossz),
+            "Közvetlen befizetés (M Ft)": round(befizetett_toke / 1_000_000, 2),
+            "Elmaradt kamatos kamat (M Ft)": round(elmaradt_hozam / 1_000_000, 2),
+            "Teljes nettó vagyonkiesés (M Ft)": round(vagyon / 1_000_000, 2)
+        })
+
+    df_rangsor = pd.DataFrame(rangsor_adatok).sort_values("Teljes nettó vagyonkiesés (M Ft)", ascending=True)
+
+    fig_rangsor = go.Figure()
+    fig_rangsor.add_trace(go.Bar(
+        y=df_rangsor["Modell"],
+        x=df_rangsor["Közvetlen befizetés (M Ft)"],
+        name="Közvetlen pénzkidobás (M Ft)",
+        orientation="h",
+        marker_color="#ef4444"
+    ))
+    fig_rangsor.add_trace(go.Bar(
+        y=df_rangsor["Modell"],
+        x=df_rangsor["Elmaradt kamatos kamat (M Ft)"],
+        name="Elmaradt hozam / Kamatos kamat (M Ft)",
+        orientation="h",
+        marker_color="#f59e0b"
+    ))
+    fig_rangsor.update_layout(
+        barmode="stack",
+        title=f"🏆 Amorális Vagyonrombolási Rangsor ({id_ev} év távlatában, {alternativ_hozam}% éves hozammal)",
+        xaxis_title="Háztartási nettó vagyonkiesés (Millió Ft)",
+        yaxis_title="",
+        height=640,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    )
+    st.plotly_chart(fig_rangsor, use_container_width=True)
+
+    st.markdown("### 📋 Részletes Háztartási Összehasonlító Táblázat (Top Vagyonpusztítók)")
+    df_table = df_rangsor.sort_values("Teljes nettó vagyonkiesés (M Ft)", ascending=False).reset_index(drop=True)
+    df_table.index = df_table.index + 1
+    st.dataframe(df_table, use_container_width=True)
