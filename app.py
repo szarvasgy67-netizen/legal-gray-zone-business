@@ -239,7 +239,6 @@ DEFAULT_TAKTIKAK = [
     ],
     "def_belepo_koltseg": 500000, "def_havi_kiadas": 220000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 3000
   },
-  ,
   {
     "id": "barati_rokoni_vissza_nem_fizetett_kolcson",
     "nev": "Rokoni és baráti 'kölcsönök', amik soha nem térnek vissza",
