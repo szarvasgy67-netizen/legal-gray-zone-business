@@ -661,4 +661,12 @@ with tab6:
     df_roi = pd.DataFrame(roi_lista).sort_values("Nettó Ár/Érték Egyenleg (M Ft)", ascending=True).reset_index(drop=True)
     df_roi.index = df_roi.index + 1
     st.dataframe(df_roi, use_container_width=True)
+    with st.expander("📖 Módszertan & Közgazdasági Források (Mire alapozzuk a megtérülési számokat?)"):
+        st.markdown("""
+        A táblázat számai két pilléren nyugszanak: **empirikus közgazdasági kutatásokon** (a relatív hatások irányára) és **konzervatív magyar piaci pénzügyi modellezésen** (a forintösszegekre):
+        * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** A híres amerikai vizsgálat kimutatta, hogy azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás). A modell a nyelvi és kapcsolati tőke miatt jóváír egy mérsékelt prémiumot, de a tandíj + kamatos kamat ezt messze meghaladja.
+        * **Státuszszimbólumok (*Nelissen & Meijers, 2011 – Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos alkalmazotti pozícióban csak a tárgyak használtpiaci maradványértéke marad meg.
+        * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A műtárgyak hosszú távú átlagos reálhozama alacsony (~2–4%/év). Ha ehhez hozzávesszük a **~20–25%-os vételi és ~15–20%-os eladási jutalékot**, valamint a kamulicit miatti felülárazást és az **inflációs eróziót**, a befektető reálértéken jelentős tőke- és kamatveszteséget szenved el.
+        * **MLM & Áltudományos kezelések (*FTC / Fogyasztóvédelmi statisztikák*):** Az MLM-rendszerekbe belépők **99%-a** nettó veszteséggel zár, a tudományosan igazolatlan egészségügyi kezeléseknél pedig a valódi terápia halogatása további munkaképesség-csökkenést okoz.
+        """)
 
