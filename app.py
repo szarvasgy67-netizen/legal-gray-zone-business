@@ -303,7 +303,6 @@ with tab1:
         kategoriak = ["Összes kategória"] + sorted(df["kategoria"].unique().tolist())
         valasztott_kat = st.selectbox("Szűrés kategória szerint:", kategoriak)
         szurt_df = df if valasztott_kat == "Összes kategória" else df[df["kategoria"] == valasztott_kat]
-
         for _, row in szurt_df.iterrows():
             with st.expander(f"🚨 {row['nev']}  |  Jogi kockázat: {row['jogi_kockazat_1_10']}/10  |  Morális kár: {row['moralis_kar_1_10']}/10", expanded=True):
                 c1, c2 = st.columns(2)
@@ -313,11 +312,15 @@ with tab1:
                 with c2:
                     st.markdown(f"**🧠 Pszichológiai trükk:**\n{row['pszichologiai_mechanizmus']}")
                     st.markdown(f"**🎯 Kik a károsultak?**\n{row['karosultak']}")
-
                 st.markdown("---")
                 st.markdown("**🗣️ Kedvenc argumentációik (Top érvek és a valódi jelentésük):**")
                 for erv in row.get("top_argumentaciok", []):
                     st.markdown(f"- {erv}")
+                
+                pajzs_szoveg = REJTO_PAJZS.get(row.get("id", ""), "")
+                if pajzs_szoveg:
+                    st.info(f"🎩 **Az Áldozat Önámítási Pajzsa (Rejtő Jenő módra):** *{pajzs_szoveg}*")
+
 
 # --- 2. FÜL: ÉLŐ MANIPULÁCIÓ-DETEKTOR ---
 with tab2:
