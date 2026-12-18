@@ -187,7 +187,6 @@ DEFAULT_TAKTIKAK = [
     ],
     "def_belepo_koltseg": 0, "def_havi_kiadas": 8900, "def_havi_bevetel": 0, "def_ebredes_honap": 11, "def_halozat_meret": 50000
   },
-    ,
   {
     "id": "statusz_luxus_fogyasztas",
     "nev": "Státuszadó: Erőn felüli autóvásárlás, luxusórák és logózott ruhák",
