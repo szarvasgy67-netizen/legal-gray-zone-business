@@ -604,4 +604,61 @@ with tab6:
     df_table = df_rangsor.sort_values("Teljes nettó vagyonkiesés (M Ft)", ascending=False).reset_index(drop=True)
     df_table.index = df_table.index + 1
     st.dataframe(df_table, use_container_width=True)
+    st.markdown("---")
+    st.subheader("⚖️ Empirikus Ár/Érték Mérleg: Van-e Statisztikailag Mérhető Pénzügyi Megtérülés?")
+    st.markdown("""
+    A viselkedés-közgazdaságtan (pl. *Dale–Krueger-hatás* az elit oktatásnál, vagy a *státusz-jelzés elmélet* a luxuscikkeknél) szerint 
+    bizonyos szerepkörökben létezik mérhető visszatérülés, de ez az esetek döntő többségében **töredéke a ráfordított vagyonnak**.
+    """)
+
+    alkalmazotti_profil = st.radio(
+        "Milyen munkaerőpiaci pozícióban van a háztartás fő keresője? (Befolyásolja a státuszszimbólumok megtérülését):",
+        [
+            "Átlagos alkalmazott / Szakember / Közszféra (A státuszjelzés nem emeli a fizetést)",
+            "Ügyfélszerző / Értékesítő / Vállalkozó (A megjelenés és kapcsolati tőke hozhat +5–10% bevételi prémiumot)"
+        ]
+    )
+
+    is_sales = "Ügyfélszerző" in alkalmazotti_profil
+
+    # (Empirikus várható pénzügyi megtérülés M Ft-ban az időtáv alatt, Szakmai / Statisztikai indoklás)
+    EMPIRIKUS_MEGJEGYZES = {
+        "mlm_piramis": (0.0, "A résztvevők 95–99%-ánál negatív a mérleg; nincs mérhető külső karrier-hozam."),
+        "prosperity_gospel": (0.0, "Nincs empirikus összefüggés a befizetett adomány és a háztartás jövedelme között."),
+        "pasztori_sugallat_isteni_akarat": (0.0, "Közösségi élményt ad, de a vagyoni mérleg tisztán negatív."),
+        "biorezonancia_alternativ_diagnosztika": (-1.5, "Nemcsak 0 a pénzügyi hozam, de az elmaradt valódi kezelés miatt kieső munkaképesség további kárt okoz."),
+        "csodaszerek_anekdotikus_gyogyitas": (-2.0, "Nincs igazolt gyógyhatás; a valódi terápia halogatása súlyos egészségügyi és anyagi kockázat."),
+        "aukcios_armanipulacio": (1.8, "A műtárgy maradványértéke a másodpiacon (a felvert ár és jutalékok levonása után) jellemzően az eredeti ár 30–50%-a."),
+        "rejtett_hibak_kereskedelem": (0.8, "Az autó/termék használati értéke megvan, de a rejtett hibák javítása elviszi a piaci előnyt."),
+        "teleshop_ekszer_tv_surgetes": (0.05, "A megvásárolt bizsu/eszköz valódi másodpiaci értéke az ár töredéke."),
+        "fake_guru_course": (0.2 if is_sales else 0.0, "Átlagosan nincs mérhető bérprémium; önálló vállalkozóknál elvétve hasznosulhat egy-egy marketingtipp."),
+        "dark_patterns_sub": (0.0, "Feleslegesen futó előfizetés, nulla pénzügyi megtérülés."),
+        "statusz_luxus_fogyasztas": (12.0 if is_sales else 2.5, "Maradványérték + státuszhatás: ügyfélszerzőnél mérhető a bizalmi bérprémium, átlagos állásban csak a használt óra/autó maradványértéke marad."),
+        "csoportnyomas_nyaralas_sieles": (0.0, "Pénzügyi megtérülése 0 Ft (tiszta fogyasztás), viszont magas a nem-pénzügyi családi élményértéke."),
+        "presztizs_maganiskola_buborek": (14.0 if is_sales else 6.0, "Dale–Krueger-hatás: a későbbi magasabb fizetés 70–80%-a a családi háttérből fakad, maga az iskola csak mérsékelt nettó kapcsolati/nyelvi prémiumot ad."),
+        "barati_rokoni_vissza_nem_fizetett_kolcson": (0.0, "Statisztikailag a 2 éven túl húzódó, szerződés nélküli családi kölcsönök visszafizetési esélye <10%.")
+    }
+
+    roi_lista = []
+    for _, r in df_table.iterrows():
+        modell_nev = r["Modell"]
+        m_id = next((x["id"] for x in st.session_state["taktikak"] if x["nev"] == modell_nev), "")
+        vagyon_veszteseg = r["Teljes nettó vagyonkiesés (M Ft)"]
+        varhato_visszaterules, indoklas = EMPIRIKUS_MEGJEGYZES.get(m_id, (0.0, "Nincs mérhető pénzügyi hozam."))
+
+        netto_egyenleg = round(varhato_visszaterules - vagyon_veszteseg, 2)
+        megterulesi_arany = round((varhato_visszaterules / max(0.1, vagyon_veszteseg)) * 100, 1)
+
+        roi_lista.append({
+            "Modell": modell_nev,
+            "Vagyonkiesés (M Ft)": vagyon_veszteseg,
+            "Becsült pénzügyi megtérülés + maradványérték (M Ft)": varhato_visszaterules,
+            "Nettó Ár/Érték Egyenleg (M Ft)": netto_egyenleg,
+            "Megtérülési arány (%)": f"{megterulesi_arany}%",
+            "Empirikus / Statisztikai magyarázat": indoklas
+        })
+
+    df_roi = pd.DataFrame(roi_lista).sort_values("Nettó Ár/Érték Egyenleg (M Ft)", ascending=True).reset_index(drop=True)
+    df_roi.index = df_roi.index + 1
+    st.dataframe(df_roi, use_container_width=True)
 
