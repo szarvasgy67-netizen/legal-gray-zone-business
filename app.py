@@ -237,7 +237,7 @@ DEFAULT_TAKTIKAK = [
       "„Az állami oktatás összeomlott, ha jót akarsz a gyerekednek, ez az egyetlen út.” → (Szülői pánikkeltés a kritikus ár-érték arány elemzése helyett.)",
       "„A gyerek jövőjén spórolni a legnagyobb bűn.” → (Érzelmi zsarolás, ami elnémít minden racionális pénzügyi számítást.)"
     ],
-    "def_belepo_koltseg": 500000, "def_havi_kiadas": 220000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 3000
+        "def_belepo_koltseg": 1000000, "def_havi_kiadas": 440000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 3000
   },
   {
     "id": "barati_rokoni_vissza_nem_fizetett_kolcson",
