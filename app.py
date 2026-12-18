@@ -252,7 +252,11 @@ with tab2:
         ],
         "Kereskedelmi & Aukciós állapot-/ármanipuláció": [
             "megtekintett állapotban", "idős orvos", "garázsban állt", "indultak érte", "telefonos licitáló", "rekordáron", "elkallódtak a számlák"
-        ]
+        ],
+              "Csoportkényszer & Státuszadó Manipuláció": [
+            "nem vesznek komolyan", "megérdemlem", "élményeket gyűjtünk", "elit kapcsolatrendszer", "a gyerek jövőjén", "mindenki oda megy", "értékálló luxus"
+        ],
+
     }
 
     if st.button("🔎 Szöveg átvilágítása", type="primary"):
