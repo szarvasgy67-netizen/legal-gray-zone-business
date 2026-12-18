@@ -44,7 +44,7 @@ DEFAULT_TAKTIKAK = [
       "„A pénz csak eszköz Isten művéhez, ne ragaszkodj az anyagiakhoz!” → (Miközben a vezető magánrepülővel jár.)",
       "„Aki megkérdőjelezi a vezetőt, az Isten felkentje ellen támad.” → (Kritikai gondolkodás teljes blokkolása félelemmel.)"
     ],
-    "def_belepo_koltseg": 50000, "def_havi_kiadas": 40000, "def_havi_bevetel": 0, "def_ebredes_honap": 36, "def_halozat_meret": 4000
+    "def_belepo_koltseg": 50000, "def_havi_kiadas": 40000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 4000
   },
   {
     "id": "pasztori_sugallat_isteni_akarat",
@@ -62,7 +62,7 @@ DEFAULT_TAKTIKAK = [
       "„A tized csak a kötelesség, az igazi áldás a tizeden felüli 'vetésnél' kezdődik!” → (Folyamatos emelése a tétnek, hogy soha ne érezd elégnek, amit adtál.)",
       "„Ne a józan eszedre és a bankszámládra nézz, hanem hitből cselekedj!” → (A racionális pénzügyi önvédelem bűnként való beállítása.)"
     ],
-    "def_belepo_koltseg": 30000, "def_havi_kiadas": 50000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 1500
+    "def_belepo_koltseg": 30000, "def_havi_kiadas": 50000, "def_havi_bevetel": 0, "def_ebredes_honap": 216, "def_halozat_meret": 1500
   },
   {
     "id": "biorezonancia_alternativ_diagnosztika",
@@ -80,7 +80,7 @@ DEFAULT_TAKTIKAK = [
       "„Most indult be a méregtelenítés, a rosszullét csak átmeneti 'gyógyulási krízis'.” → (Ha rosszabbul leszel a kezeléstől, azt is a módszer sikerének állítják be.)",
       "„Ez nem orvosi kezelés, hanem állapotfelmérés (lásd az apróbetűs részt).” → (Azonnali jogi hátraarc, ha számonkérik rajtuk a téves diagnózist.)"
     ],
-    "def_belepo_koltseg": 45000, "def_havi_kiadas": 95000, "def_havi_bevetel": 0, "def_ebredes_honap": 10, "def_halozat_meret": 1800
+    "def_belepo_koltseg": 45000, "def_havi_kiadas": 95000, "def_havi_bevetel": 0, "def_ebredes_honap": 12, "def_halozat_meret": 1800
   },
   {
     "id": "csodaszerek_anekdotikus_gyogyitas",
@@ -113,10 +113,10 @@ DEFAULT_TAKTIKAK = [
     "top_argumentaciok": [
       "„A telefonos licitáló tartja az árat, megadja Ön a következőt?” → (Sokszor nincs valódi vevő a vonal túlsó végén, csak a vevő ingerküszöbéig húzzák fel az árat.)",
       "„Ez a művész most rekordáron kelt el, történelmi pillanat!” → ('Árcsináló' kamuleütés: a ház saját maga vagy egy strómanja üti le a képet, hogy az életmű többi darabját drágábban lehessen eladni.)",
-      "„A műtárgy mindig értékálló befektetés, nem eszi meg az infláció.” → (A másodpiacon az aukciós jutalékok miatt gyakran töredékéért sem eladható.)",
+      "„A műtárgy mindig értékálló befektetés, nem eszi meg az infláció.” → (A másodpiacon az aukciós jutalékok és a divat-ciklus miatt gyakran töredékéért sem eladható.)",
       "„Két külföldi gyűjtő is élénken érdeklődik a tétel iránt.” → (Ellenőrizhetetlen FOMO-keltés a licitálókban.)"
     ],
-    "def_belepo_koltseg": 3500000, "def_havi_kiadas": 0, "def_havi_bevetel": 0, "def_ebredes_honap": 36, "def_halozat_meret": 300
+    "def_belepo_koltseg": 3500000, "def_havi_kiadas": 0, "def_havi_bevetel": 0, "def_ebredes_honap": 108, "def_halozat_meret": 300
   },
   {
     "id": "rejtett_hibak_kereskedelem",
@@ -134,7 +134,7 @@ DEFAULT_TAKTIKAK = [
       "„Egy órát tudom tartani, mert már indultak érte vidékről kp-val.” → (Mesterséges sürgetés, hogy ne vidd el független átvizsgálásra.)",
       "„Kopó alkatrész / használatból eredő jelenség, erre nem vonatkozik a szavatosság.” → (A jogi felelősség azonnali lerázása a hiba jelentkezésekor.)"
     ],
-    "def_belepo_koltseg": 2800000, "def_havi_kiadas": 45000, "def_havi_bevetel": 0, "def_ebredes_honap": 8, "def_halozat_meret": 450
+    "def_belepo_koltseg": 2800000, "def_havi_kiadas": 45000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 450
   },
   {
     "id": "teleshop_ekszer_tv_surgetes",
@@ -152,7 +152,7 @@ DEFAULT_TAKTIKAK = [
       "„Ez nem csak egy ékszer, hanem egy generációkon át öröklődő befektetés!” → (Valójában aranyozott réz vagy szintetikus kő, aminek a használtpiaci értéke nulla.)",
       "„A szerkesztőm most szól a fülemre, hogy még 2 percet kaptunk!” → (Színészi dramaturgia a döntési kontroll kikapcsolására.)"
     ],
-    "def_belepo_koltseg": 65000, "def_havi_kiadas": 35000, "def_havi_bevetel": 0, "def_ebredes_honap": 8, "def_halozat_meret": 4500
+    "def_belepo_koltseg": 65000, "def_havi_kiadas": 35000, "def_havi_bevetel": 0, "def_ebredes_honap": 24, "def_halozat_meret": 4500
   },
   {
     "id": "fake_guru_course",
@@ -187,7 +187,7 @@ DEFAULT_TAKTIKAK = [
       "„Biztosan le akarod mondani? Ezzel elveszíted az összes VIP kedvezményedet!” → (Confirmshaming / veszteségkerülés aktiválása.)",
       "„A lemondási kérelmét rögzítettük, kollégánk 15 munkanapon belül telefonon keresi.” → (Időhúzás a következő számlázási ciklusig.)"
     ],
-    "def_belepo_koltseg": 0, "def_havi_kiadas": 8900, "def_havi_bevetel": 0, "def_ebredes_honap": 11, "def_halozat_meret": 50000
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 8900, "def_havi_bevetel": 0, "def_ebredes_honap": 18, "def_halozat_meret": 50000
   },
   {
     "id": "statusz_luxus_fogyasztas",
@@ -205,7 +205,7 @@ DEFAULT_TAKTIKAK = [
       "„Megérdemlem ennyi munka után, csak egyszer élünk!” → (Az érzelmi jutalmazás használata a jövőbeli pénzügyi szabadság felélésére.)",
       "„A minőséget meg kell fizetni, ez 20 évig kitart.” → (Miközben 2 év múlva lecserélik az újabb kollekcióra.)"
     ],
-    "def_belepo_koltseg": 4500000, "def_havi_kiadas": 280000, "def_havi_bevetel": 0, "def_ebredes_honap": 60, "def_halozat_meret": 15000
+    "def_belepo_koltseg": 4500000, "def_havi_kiadas": 280000, "def_havi_bevetel": 0, "def_ebredes_honap": 240, "def_halozat_meret": 15000
   },
   {
     "id": "csoportnyomas_nyaralas_sieles",
@@ -222,7 +222,7 @@ DEFAULT_TAKTIKAK = [
       "„Nem tárgyakat gyűjtünk, hanem élményeket, az emlékeinket senki nem veheti el!” → (Kognitív átkeretezés, amivel bármilyen túlárazott luxusút megindokolható.)",
       "„Ha már elmegyünk, ne spóroljunk, legyen all-inclusive 5 csillag, egész évben ezért dolgoztunk!” → (A mértéktartás megbélyegzése.)"
     ],
-    "def_belepo_koltseg": 0, "def_havi_kiadas": 150000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 20000
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 150000, "def_havi_bevetel": 0, "def_ebredes_honap": 216, "def_halozat_meret": 20000
   },
   {
     "id": "presztizs_maganiskola_buborek",
@@ -239,7 +239,7 @@ DEFAULT_TAKTIKAK = [
       "„Az állami oktatás összeomlott, ha jót akarsz a gyerekednek, ez az egyetlen út.” → (Szülői pánikkeltés a kritikus ár-érték arány elemzése helyett.)",
       "„A gyerek jövőjén spórolni a legnagyobb bűn.” → (Érzelmi zsarolás, ami elnémít minden racionális pénzügyi számítást.)"
     ],
-        "def_belepo_koltseg": 1000000, "def_havi_kiadas": 440000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 3000
+    "def_belepo_koltseg": 1000000, "def_havi_kiadas": 440000, "def_havi_bevetel": 0, "def_ebredes_honap": 180, "def_halozat_meret": 3000
   },
   {
     "id": "barati_rokoni_vissza_nem_fizetett_kolcson",
@@ -258,32 +258,66 @@ DEFAULT_TAKTIKAK = [
       "„Amint egyenesbe jövök, kamatostul megadom, esküszöm!” → (Határidő nélküli ígéret, ami soha nem teljesül, mert mindig jön egy 'újabb vészhelyzet'.)"
     ],
     "def_belepo_koltseg": 1500000, "def_havi_kiadas": 25000, "def_havi_bevetel": 0, "def_ebredes_honap": 60, "def_halozat_meret": 1
+  },
+  {
+    "id": "unit_linked_eletbiztositas",
+    "nev": "Túlárazott befektetési életbiztosítások (Unit-Linked & Nyugdíjcsapdák)",
+    "kategoria": "Pénzügyi és hitelkonstrukciók",
+    "jogi_hatarvonal": "A szerződés apróbetűs részében és a TKM (Teljes Költségmutató) táblázatban szerepelnek a levonások. Mivel az ügyfél aláírta a tájékoztatót, teljesen legális, hogy az első 2–3 év befizetései az ügynök jutalékára és kezdeti költségekre mennek el.",
+    "pszichologiai_mechanizmus": "Időskori szegénységtől való félelemkeltés, állami nyugdíj összeomlásával való riogatás, ismerős/rokon ügynök iránti bizalom kihasználása.",
+    "karosultak": "Hosszú távra megtakarítani vágyó családok, akik 3–5 év után megszorulnak, felmondják a szerződést, és a befizetett pénzük töredékét kapják csak vissza.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Az első 24–36 hónap befizetésének 70–100%-a kezdeti jutalékként levonva + éves 3–5%-os alapkezelési díjak",
+    "top_argumentaciok": [
+      "„Az állami nyugdíjrendszer 10 év múlva összeomlik, ha most nem lépsz, éhen halsz öregkorodra!” → (Pánikkeltés, amivel azonnal aláíratják a 20 éves szerződést.)",
+      "„Ezt most rugalmasan kezelheted, bármikor hozzáférhetsz a pénzedhez!” → (Elhallgatják, hogy az első 3–5 évben a visszavásárlási érték szinte nulla.)",
+      "„Az állam 20% adójóváírást ad rá, ez ingyen pénz!” → (Az adójóváírást teljes egészében felemésztik a rejtett biztosítói költségek.)",
+      "„Barátként / ismerősként mondom, nekem is ilyen van, ez a legjobb a piacon.” → (A személyes bizalom monetizálása magas jutalékért.)"
+    ],
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 45000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 8000
+  },
+  {
+    "id": "ingyen_gyakornok_kizsakmanyolas",
+    "nev": "Ingyenes vagy alulfizetett gyakornoki munka ('Tapasztalatért dolgozol')",
+    "kategoria": "Közösségi és hálózati manipuláció",
+    "jogi_hatarvonal": "Kötelező egyetemi szakmai gyakorlatként, önkéntes jogviszonyként vagy minimális diákbérért foglalkoztatják a fiatalokat. Mivel a gyakornok aláírja, hogy 'tanulási céllal' van jelen, a cég legálisan spórolja meg a teljes munkaidős bért.",
+    "pszichologiai_mechanizmus": "Pályakezdői szorongás ('tapasztalat nélkül sehova nem vesznek fel'), hamis karrierígéret ('ha jól teljesítesz, felveszünk állományba'), alárendelt szerep elfogadtatása.",
+    "karosultak": "Egyetemisták és pályakezdők, akikkel hónapokon át elvégeztetik a legunalmasabb adminisztratív és aljamunkát valódi mentorálás és fizetés nélkül.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Ingyen munkaerővel kiváltott teljes állású pozíciók + rotáló gyakornoki fluktuáció",
+    "top_argumentaciok": [
+      "„Nálunk nem pénzt kapsz, hanem olyan referenciát és kapcsolati tőkét, ami megnyitja előtted a kapukat!” → (Fizetőeszközként használt üres ígéret.)",
+      "„Mindenkinek a ranglétra legalján kell kezdenie, a fénymásolásból és kávéfőzésből is tanulsz!” → (A szakmai képzés hiányának ideologizálása.)",
+      "„Ha a 6 hónap végén elégedettek vagyunk, akár főállású ajánlatot is kaphatsz.” → (A 6. hónap végén megköszönik a munkát, és felveszik a következő ingyen gyakornokot.)",
+      "„Fiatal vagy még, ne a pénz motiváljon, hanem a szakmai alázat!” → (Bűntudatkeltés, ha a gyakornok megélhetési bérre kérdez rá.)"
+    ],
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 180000, "def_havi_bevetel": 20000, "def_ebredes_honap": 6, "def_halozat_meret": 500
+  },
+  {
+    "id": "szakertoi_elhallgatas_dragabb_termek",
+    "nev": "Szakértői elhallgatás: Drága márkás termék ajánlása az olcsó helyett",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Az orvos, gyógyszerész vagy szakértő nem mond valótlanságot: a drágább márkás gyógyszer vagy termék valóban hatásos. Jogilag nem mindig köteles külön felhívni a figyelmet arra, hogy létezik pontosan ugyanazzal a hatóanyaggal feleannyiba kerülő generikum.",
+    "pszichologiai_mechanizmus": "Tekintélyelvűség (a fehér köpeny és a szakmai cím iránti feltétlen bizalom), egészségféltés ('az egészségemen nem spórolok'), információs kiszolgáltatottság.",
+    "karosultak": "Betegek, idősek és laikus vásárlók, akik a gyártói jutalékok vagy magasabb árrés miatt 2–4-szeres árat fizetnek ugyanazért a hatóanyagért.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Magasabb árrésű márkás készítmények értékesítése + gyártói ösztönzőprogramok",
+    "top_argumentaciok": [
+      "„Ezt a prémium készítményt ajánlom, ez a legmodernebb és legtisztább formula a piacon.” → (Elhallgatja, hogy a polcon mellette lévő generikum hatóanyaga milligrammra azonos.)",
+      "„Az olcsóbb utánzatokban mások a vivőanyagok, én a saját családomnak is csak ezt az eredetit adnám.” → (Burkolt félelemkeltés az olcsóbb alternatívával szemben.)",
+      "„Az egészségeden ne spórolj pár ezer forintot!” → (Érzelmi zsarolás, ami elnémítja a racionális ár-összehasonlítást.)"
+    ],
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 22000, "def_havi_bevetel": 0, "def_ebredes_honap": 120, "def_halozat_meret": 10000
   }
-
-
 ]
-
-if "egyedi_taktikak" not in st.session_state:
-    st.session_state["egyedi_taktikak"] = []
-st.session_state["taktikak"] = DEFAULT_TAKTIKAK + st.session_state["egyedi_taktikak"]
-
-
-st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
-st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
-
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-    "📚 Katalógus & Kedvenc Érveik",
-    "🔍 Élő Manipuláció-Detektor",
-    "💸 'Megérési' Kalkulátor (Loser vs. Ötletgazda)",
-    "📊 Jogi vs. Morális Mátrix",
-    "➕ Új Taktika Hozzáadása",
-    "📉 Vagyonrombolási Rangsor"
-])
 
 REJTO_PAJZS = {
     "mlm_piramis": "„Nem vesztettem el a megtakarításomat, hanem vettem belőle egy háromszázötvenezer forintos vitamin-készletet és egy életre szóló emberismeretet – a barátaim meg amúgy is csak hátráltattak volna a jachtom megvásárlásában.”",
     "prosperity_gospel": "„Az égiek nem bankautomaták, kérem: ha most elvitték az utolsó húszezresemet is, az csak azért van, mert odafent épp egy nagyobb kamatú égi kötvényt állítanak ki a nevemre.”",
-    "pasztori_sugallat_isteni_akarat": "„Én a pénzt közvetlenül a Teremtőnek utaltam; ha a Szolgálati Ajándék közben vett belőle egy villát, az már az ő elszámolási gondja lesz a túlvilágon.”",
+    "pasztori_sugallat_isteni_akarat": "„Én a pénzt közvetlenül a Teremtőnek utaltam; ha a karizmatikus pásztor közben vett belőle egy terepjárót, az már az ő elszámolási gondja lesz a túlvilágon.”",
     "biorezonancia_alternativ_diagnosztika": "„A körzeti orvos szerint kutya bajom, de a villogó műszer ötvenezerért kimutatta a sarki fény okozta auratörést – ha nem járok ide havonta, már rég elvitt volna a huzat.”",
     "csodaszerek_anekdotikus_gyogyitas": "„Ha javultam tőle, az a cseppek csodája; ha meg rosszabbul lettem, az csak a méregtelenítés diadala – ilyen biztosra még a lóversenyen sem lehet fogadni!”",
     "aukcios_armanipulacio": "„Kérem, én nem buktam rajta kétmilliót, hanem mecénássá nemesedtem: a kép ott lóg a falon, és a dédunokáim idejében majd biztosan felébred a műértő közönség.”",
@@ -294,12 +328,30 @@ REJTO_PAJZS = {
     "statusz_luxus_fogyasztas": "„Lehet, hogy hónap végén vajas kenyéren élek, de amikor megállok a piros lámpánál, a szomszéd sávban ülő könyvelő is látja, hogy én egy másik ligában játszom.”",
     "csoportnyomas_nyaralas_sieles": "„Igaz, hogy személyi kölcsönből síeltünk egy hétig Ausztriában, de a fényképeket elnézve még a sógorom is sárgult az irigységtől – a családi emlékeken pedig nem szabad garasoskodni.”",
     "presztizs_maganiskola_buborek": "„Az igaz, hogy a diploma után ugyanannyit keres, mint az államiból kikerült unokatestvére, de legalább olyan úri társaságban töltötte a tizenkét évet.”",
-    "barati_rokoni_vissza_nem_fizetett_kolcson": "„Másfél millió forintom bánja, de legalább kiderült, hogy a sógorom nemcsak szavahihetetlen, hanem még sértődékeny is – ennyi pénzért egy ilyen alapos jellemrajz ma már ajándék!”"
+    "barati_rokoni_vissza_nem_fizetett_kolcson": "„Másfél millió forintom bánja, de legalább kiderült, hogy a sógorom nemcsak szavahihetetlen, hanem még sértődékeny is – ennyi pénzért egy ilyen alapos jellemrajz ma már ajándék!”",
+    "unit_linked_eletbiztositas": "„Igaz, hogy az első három évben befizetett másfél milliómból most még csak negyvenezer forint van a számlámon, de az ügynök szerint a tizennyolcadik évben már rakétaként lő ki a hozam – addig meg legalább nem költöm el hülyeségekre.”",
+    "ingyen_gyakornok_kizsakmanyolas": "„Fél éve ingyen viszem a hátamon az egész osztály adminisztrációját, de a főnök tegnap megveregette a vállamat, és azt mondta, hogy fényes jövő áll előttem – az ilyen erkölcsi tőkét pedig nem lehet forintban mérni.”",
+    "szakertoi_elhallgatas_dragabb_termek": "„Ugyanaz a hatóanyag van a háromszáz forintos tablettában is, de a négyezer forintosnak sokkal bizalomgerjesztőbb a doboza, és a patikus úr is olyan meggyőzően bólogatott, hogy biztosan jobban hat.”"
 }
+if "egyedi_taktikak" not in st.session_state:
+    st.session_state["egyedi_taktikak"] = []
+st.session_state["taktikak"] = DEFAULT_TAKTIKAK + st.session_state["egyedi_taktikak"]
+
+st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
+st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
+
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    "📚 Katalógus & Kedvenc Érveik",
+    "🔍 Élő Szómágia-Detektor",
+    "💸 'Megérési' Kalkulátor (Loser vs. Ötletgazda)",
+    "📊 Jogi vs. Morális Mátrix",
+    "➕ Új Taktika Hozzáadása",
+    "📉 Vagyonrombolási Rangsor"
+])
 
 df = pd.DataFrame(st.session_state["taktikak"])
 
-# --- 1. FÜL: KATALÓGUS & KEDVENC ARGUMENTÁCIÓIK ---
+# --- 1. FÜL: KATALÓGUS & REJTŐ-PAJZSOK ---
 with tab1:
     if not df.empty:
         kategoriak = ["Összes kategória"] + sorted(df["kategoria"].unique().tolist())
@@ -318,38 +370,22 @@ with tab1:
                 st.markdown("**🗣️ Kedvenc argumentációik (Top érvek és a valódi jelentésük):**")
                 for erv in row.get("top_argumentaciok", []):
                     st.markdown(f"- {erv}")
-                
                 pajzs_szoveg = REJTO_PAJZS.get(row.get("id", ""), "")
                 if pajzs_szoveg:
                     st.info(f"🎩 **Az Áldozat Önámítási Pajzsa (Rejtő Jenő módra):** *{pajzs_szoveg}*")
 
-
-# --- 2. FÜL: ÉLŐ MANIPULÁCIÓ-DETEKTOR (KÖRÜLBELÜLI EGYEZÉSSEL & KIVÉTELKEZELÉSSEL) ---
+# --- 2. FÜL: ÉLŐ SZÓMÁGIA-DETEKTOR ---
 with tab2:
-    st.subheader("🔍 Élő Szövegelemző & Szómágia-Detektor (14 Modellre Kalibrálva)")
-    st.markdown("""
-    Illessz be ide egy gyanús prédikációt, toborzó üzenetet, hirdetést vagy érvelést! A motor **körülbelüli egyezéssel (fuzzy matching)** 
-    is felismeri a ragozott és elírt manipulációs paneleket mind a 14 modellből, miközben **különbséget tesz a valódi önkéntesség** 
-    (pl. *„jókedvű adakozó”*) és a **kényszerítő szómágia** között.
-    """)
-
+    st.subheader("🔍 Élő Szövegelemző & Szómágia-Detektor (17 Modellre Kalibrálva)")
     minta_szoveg = (
         "Kedves Testvéreim, fel szeretném hívni a figyelmeteket a Malakiás átokra, amiben arról van szó, "
         "hogy Istent csalták meg a tizeddel és az áldoznivalóval. Már Ábrahám is adott tizedet, ez örök kötelezettség!"
     )
-    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=150)
+    vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=140)
+    erzekenyseg = st.slider("Körülbelüli egyezés érzékenysége:", min_value=0.65, max_value=0.95, value=0.76, step=0.02)
 
-    erzekenyseg = st.slider(
-        "Körülbelüli egyezés érzékenysége (alacsonyabb = több hasonló szót is megfog):",
-        min_value=0.65, max_value=0.95, value=0.76, step=0.02
-    )
+    POZITIV_KIVETELEK = ["jókedvű adakozó", "szabad akarat", "nincs kényszer", "nem kötelező", "szívből jövő", "önkéntes támogatás"]
 
-    # Valódi önkéntességet jelző kifejezések (ezekre NEM dob riasztást)
-    POZITIV_KIVETELEK = [
-        "jókedvű adakozó", "szabad akarat", "nincs kényszer", "nem kötelező", "szívből jövő", "önkéntes támogatás"
-    ]
-
-    # Bővített szómágia-szótár mind a 14 modellre
     MINTAK = {
         "1. Vallási tizedkényszer, átok-fenyegetés & Ábrahám-érv": [
             "malakiás", "átok", "átkot", "átokra", "tized", "áldoznivaló", "istent csal", "istent lop", "meglopjátok",
@@ -379,67 +415,61 @@ with tab2:
         "7. Sötét előfizetések & Vissza nem fizetett rokoni kölcsön": [
             "próbáld ki ingyen", "elveszíted a kedvezményed", "15 munkanapon belül", "jövő hónapig kell",
             "egyetlen, akire számíthatok", "hát nem segít a család", "neked csak a pénz számít", "kamatostul megadom"
+        ],
+        "8. Biztosítási ügynök, ingyen gyakornok & szakértői elhallgatás": [
+            "állami nyugdíj összeomlik", "adójóváírás", "ingyen pénz", "bármikor hozzáférhetsz",
+            "tapasztalatot szerzel", "jól mutat az önéletrajzban", "szakmai alázat", "ranglétra alján",
+            "legtisztább formula", "egészségeden ne spórolj", "saját családomnak is"
         ]
     }
 
     if st.button("🔎 Szöveg átvilágítása", type="primary"):
         szoveg_lower = vizsgalt_szoveg.lower()
         szavak_a_szovegben = re.findall(r'\w+', szoveg_lower)
-
-        # Először ellenőrizzük a pozitív kivételeket
         talalt_pozitiv = [p for p in POZITIV_KIVETELEK if p in szoveg_lower]
-
         talalatok = []
         osszes_talalat = 0
 
         for kategoria, kulcsszavak in MINTAK.items():
             megtalalt_szavak = []
             for kw in kulcsszavak:
-                # 1. Pontos vagy részszavas egyezés
                 if kw in szoveg_lower:
                     megtalalt_szavak.append(kw)
-                # 2. Körülbelüli egyezés (egyszavas kulcsszavakra)
                 elif " " not in kw and len(kw) >= 4:
                     kozeliek = difflib.get_close_matches(kw, szavak_a_szovegben, n=1, cutoff=erzekenyseg)
                     if kozeliek:
                         megtalalt_szavak.append(f"{kozeliek[0]} (~{kw})")
-                # 3. Körülbelüli egyezés többszavas kifejezésekre (csúszó ablakkal)
                 elif " " in kw:
                     kw_szavak = kw.split()
                     n_w = len(kw_szavak)
                     for i in range(len(szavak_a_szovegben) - n_w + 1):
                         ablak = " ".join(szavak_a_szovegben[i:i+n_w])
-                        hasonlosag = difflib.SequenceMatcher(None, kw, ablak).ratio()
-                        if hasonlosag >= erzekenyseg:
+                        if difflib.SequenceMatcher(None, kw, ablak).ratio() >= erzekenyseg:
                             megtalalt_szavak.append(f"„{ablak}” (~{kw})")
                             break
-
             if megtalalt_szavak:
                 osszes_talalat += len(megtalalt_szavak)
                 talalatok.append((kategoria, megtalalt_szavak))
 
-        # Ha van pozitív önkéntes megfogalmazás és nincs kényszerítő találat, 0 marad
         manipulacios_index = min(100, osszes_talalat * 18)
-
         col_d1, col_d2 = st.columns([1, 2])
         with col_d1:
             st.metric("Manipulációs Kockázati Index", f"{manipulacios_index} / 100")
             if talalt_pozitiv and manipulacios_index == 0:
-                st.success(f"🕊️ VALÓDI ÖNKÉNTESSÉG: Pozitív, kényszermentes megfogalmazás található benne ({', '.join(talalt_pozitiv)}).")
+                st.success(f"🕊️ VALÓDI ÖNKÉNTESSÉG: ({', '.join(talalt_pozitiv)})")
             elif manipulacios_index >= 60:
-                st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY: Több klasszikus pszichológiai csapda és szómágia azonosítható.")
+                st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY: Több klasszikus szómágia-panel azonosítható.")
             elif manipulacios_index >= 25:
-                st.warning("🟡 KÖZEPES KOCKÁZAT: Gyanús szómágia-panelek találhatók benne.")
+                st.warning("🟡 KÖZEPES KOCKÁZAT: Gyanús marketing-panelek találhatók benne.")
             else:
                 st.success("🟢 ALACSONY KOCKÁZAT: Nem tartalmaz tipikus szürkezónás hívószavakat.")
-
         with col_d2:
             if talalatok:
                 st.markdown("**Azonosított szómágia és manipulációs technikák:**")
                 for kat, szavak in talalatok:
                     st.markdown(f"- **{kat}** → *Találatok:* `{', '.join(szavak)}`")
             elif talalt_pozitiv:
-                st.info("A szöveg az önkéntes, örömteli adakozást hangsúlyozza, nem alkalmaz félelemkeltést vagy törvényi kényszert.")
+                st.info("A szöveg az önkéntes, örömteli adakozást hangsúlyozza.")
             else:
                 st.info("A megadott minták alapján nem találtam tipikus manipulációs kulcsszavakat.")
 
@@ -458,12 +488,12 @@ with tab3:
         belepo_dij = st.number_input("Belépési / kezdőcsomag / kurzus díja (Ft):", min_value=0, max_value=10000000, value=int(aktiv_modell.get("def_belepo_koltseg", 150000)), step=10000)
         havi_kiadas = st.number_input("Havi kötelező vásárlás / adomány / előfizetés (Ft/hó):", min_value=0, max_value=2000000, value=int(aktiv_modell.get("def_havi_kiadas", 50000)), step=5000)
         havi_bevetel = st.number_input("Átlagos havi visszaosztás / jutalék (Ft/hó):", min_value=0, max_value=2000000, value=int(aktiv_modell.get("def_havi_bevetel", 10000)), step=2000)
-        ebredes_honap = st.slider("Hány hónap alatt 'ébred fel' (mikor száll ki)?", min_value=1, max_value=120, value=int(aktiv_modell.get("def_ebredes_honap", 12)))
+        ebredes_honap = st.slider("Hány hónap alatt 'ébred fel' (mikor száll ki)?", min_value=1, max_value=240, value=int(aktiv_modell.get("def_ebredes_honap", 12)))
 
     with k_col2:
         st.markdown("#### 👑 Az Ötletgazda / Rendszergazda Skálázása")
-        halozat_meret = st.number_input("Hány belépőt / áldozatot ér el a rendszer összesen (fő)?", min_value=10, max_value=1000000, value=int(aktiv_modell.get("def_halozat_meret", 2500)), step=100)
-        otletgazda_reszesedes = st.slider("Ötletgazda(k) tiszta haszonkulcsa a befizetéseken (%):", min_value=10, max_value=95, value=65)
+        halozat_meret = st.number_input("Hány belépőt / áldozatot ér el a rendszer összesen (fő)?", min_value=1, max_value=1000000, value=int(aktiv_modell.get("def_halozat_meret", 2500)), step=100)
+        otletgazda_reszesedes = st.slider("Ötletgazda(k) tiszta haszonkulcsa a befizetéseken (%):", min_value=10, max_value=100, value=65)
         jogvedelmi_koltseg = st.number_input("Ügyvédek, PR és 'jótékonysági' mosdatás éves költsége (M Ft):", min_value=0, max_value=500, value=15)
 
     havi_netto_buko = havi_kiadas - havi_bevetel
@@ -516,7 +546,7 @@ with tab4:
             },
             range_x=[0, 11],
             range_y=[0, 11],
-            height=520
+            height=540
         )
         fig.update_traces(textposition="top center")
         st.plotly_chart(fig, use_container_width=True)
@@ -566,8 +596,8 @@ with tab5:
                 "def_ebredes_honap": 12,
                 "def_halozat_meret": 1000
             }
-            st.session_state["taktikak"].append(uj_elem)
-            st.success(f"Sikeresen hozzáadva: {nev}! Töltsd le alább a frissített JSON fájlt a GitHubhoz.")
+            st.session_state["egyedi_taktikak"].append(uj_elem)
+            st.success(f"Sikeresen hozzáadva: {nev}!")
 
     json_str = json.dumps(st.session_state["taktikak"], ensure_ascii=False, indent=2)
     st.download_button(
@@ -576,44 +606,41 @@ with tab5:
         file_name="taktikak.json",
         mime="application/json"
     )
-# --- 6. FÜL: VAGYONROMBOLÁSI RANGSOR (REÁLIS ÉBREDÉSI IDŐKKEL & CIKLUSOKKAL) ---
+# --- 6. FÜL: VAGYONROMBOLÁSI RANGSOR & EMPIRIKUS ÁR/ÉRTÉK MÉRLEG ---
 with tab6:
     st.subheader("📉 Háztartási Vagyonrombolási Rangsor (Életszerű Ébredési Időkkel)")
     st.markdown("""
     Nem minden csapdából ugyanakkor ébrednek fel az emberek: egy gagyi kurzust **6 hónap** után ott lehet hagyni, 
-    de a **tizedet, az évenkénti síelést vagy a 4 évente cserélt új autót** sokszor **15–20 éven át** fizetik a családok.
+    de a **tizedet, az évenkénti síelést, a 4 évente cserélt új autót vagy a 2 gyerekes magániskolát** sokszor **15–20 éven át** fizetik a családok.
     """)
 
-    # Életszerű ébredési idők és ismétlődési ciklusok (hónapban)
     ELETSZERU_CIKLUSOK = {
-        "mlm_piramis": (14, 0),                      # 14 hó után kiszáll, nincs ismétlődő nagy belépő
-        "prosperity_gospel": (180, 0),               # 15 évig (180 hó) fizeti a tizedet/adományt
-        "pasztori_sugallat_isteni_akarat": (216, 0), # 18 évig (216 hó) benne marad a közösségben
+        "mlm_piramis": (14, 0),
+        "prosperity_gospel": (180, 0),
+        "pasztori_sugallat_isteni_akarat": (216, 0),
         "biorezonancia_alternativ_diagnosztika": (12, 0),
         "csodaszerek_anekdotikus_gyogyitas": (9, 0),
-        "aukcios_armanipulacio": (108, 36),          # 9 éven át (108 hó) 3 évente (36 hó) vesz egy újabb "befektetési" képet
-        "rejtett_hibak_kereskedelem": (48, 48),      # 4 évente belefut egy rossz vételbe
+        "aukcios_armanipulacio": (108, 36),
+        "rejtett_hibak_kereskedelem": (48, 48),
         "teleshop_ekszer_tv_surgetes": (24, 0),
         "fake_guru_course": (6, 0),
         "dark_patterns_sub": (18, 0),
-        "statusz_luxus_fogyasztas": (240, 48),       # 20 évig tartja a státuszt, 4 évente (48 hó) új autót vesz
-        "csoportnyomas_nyaralas_sieles": (216, 0),   # 18 évig (amíg a gyerekek felnőnek) minden évben mennek
-        "presztizs_maganiskola_buborek": (144, 0),   # 12 évig (általános + gimnázium) fizetik a tandíjat
-        "barati_rokoni_vissza_nem_fizetett_kolcson": (60, 0)  # 5 évig reménykedik a visszafizetésben, miközben elúszik a kamat
+        "statusz_luxus_fogyasztas": (240, 48),
+        "csoportnyomas_nyaralas_sieles": (216, 0),
+        "presztizs_maganiskola_buborek": (180, 0),
+        "barati_rokoni_vissza_nem_fizetett_kolcson": (60, 0),
+        "unit_linked_eletbiztositas": (48, 0),
+        "ingyen_gyakornok_kizsakmanyolas": (6, 0),
+        "szakertoi_elhallgatas_dragabb_termek": (120, 0)
     }
 
     v_col1, v_col2, v_col3 = st.columns(3)
     with v_col1:
-
         id_ev = st.slider("📅 Vizsgált teljes időtáv (év):", min_value=5, max_value=30, value=20, step=1)
     with v_col2:
-        alternativ_hozam = st.slider("📈 Alternatív befektetés éves hozama (%):", min_value=3.0, max_value=12.0, value=7.5, step=0.5)
+        alternativ_hozam = st.slider("📈 Alternatív állampapír / ingatlan hozam (%/év):", min_value=3.0, max_value=12.0, value=7.5, step=0.5)
     with v_col3:
-        ebredes_szorzo = st.slider(
-            "🧠 'Makacssági' szorzó (ébredési idő módosítása):",
-            min_value=0.25, max_value=2.0, value=1.0, step=0.25,
-            help="1.0 = életszerű alapérték | 0.5 = feleannyi idő alatt felébred | 1.5 = még tovább benne ragad."
-        )
+        ebredes_szorzo = st.slider("🧠 'Makacssági' szorzó (ébredési idő módosítása):", min_value=0.25, max_value=2.0, value=1.0, step=0.25)
 
     r_havi = (alternativ_hozam / 100.0) / 12.0
     honapok_ossz = id_ev * 12
@@ -637,7 +664,6 @@ with tab6:
             if h <= aktiv_ebredes:
                 vagyon += havi_netto
                 befizetett_toke += havi_netto
-                # Ha van ciklikus nagy kiadás (pl. 4 évente új autó), újra hozzáadjuk a belépő költséget
                 if ismetles_ciklus > 0 and h % ismetles_ciklus == 0 and h < aktiv_ebredes:
                     vagyon += belepo
                     befizetett_toke += belepo
@@ -654,67 +680,45 @@ with tab6:
     df_rangsor = pd.DataFrame(rangsor_adatok).sort_values("Teljes nettó vagyonkiesés (M Ft)", ascending=True)
 
     fig_rangsor = go.Figure()
-    fig_rangsor.add_trace(go.Bar(
-        y=df_rangsor["Modell"],
-        x=df_rangsor["Közvetlen befizetés (M Ft)"],
-        name="Közvetlen pénzkidobás (M Ft)",
-        orientation="h",
-        marker_color="#ef4444"
-    ))
-    fig_rangsor.add_trace(go.Bar(
-        y=df_rangsor["Modell"],
-        x=df_rangsor["Elmaradt kamatos kamat (M Ft)"],
-        name="Elmaradt kamatos kamat (M Ft)",
-        orientation="h",
-        marker_color="#f59e0b"
-    ))
-    fig_rangsor.update_layout(
-        barmode="stack",
-        title=f"🏆 Életszerű Vagyonrombolási Rangsor ({id_ev} év távlatában, {alternativ_hozam}% hozammal)",
-        xaxis_title="Háztartási nettó vagyonkiesés (Millió Ft)",
-        yaxis_title="",
-        height=640,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
-    )
+    fig_rangsor.add_trace(go.Bar(y=df_rangsor["Modell"], x=df_rangsor["Közvetlen befizetés (M Ft)"], name="Közvetlen pénzkidobás (M Ft)", orientation="h", marker_color="#ef4444"))
+    fig_rangsor.add_trace(go.Bar(y=df_rangsor["Modell"], x=df_rangsor["Elmaradt kamatos kamat (M Ft)"], name="Elmaradt kamatos kamat (M Ft)", orientation="h", marker_color="#f59e0b"))
+    fig_rangsor.update_layout(barmode="stack", title=f"🏆 Életszerű Vagyonrombolási Rangsor ({id_ev} év távlatában, {alternativ_hozam}% hozammal)", xaxis_title="Háztartási nettó vagyonkiesés (Millió Ft)", yaxis_title="", height=700, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
     st.plotly_chart(fig_rangsor, use_container_width=True)
 
     st.markdown("### 📋 Részletes Háztartási Összehasonlító Táblázat")
     df_table = df_rangsor.sort_values("Teljes nettó vagyonkiesés (M Ft)", ascending=False).reset_index(drop=True)
     df_table.index = df_table.index + 1
     st.dataframe(df_table, use_container_width=True)
+
     st.markdown("---")
     st.subheader("⚖️ Empirikus Ár/Érték Mérleg: Van-e Statisztikailag Mérhető Pénzügyi Megtérülés?")
-    st.markdown("""
-    A viselkedés-közgazdaságtan (pl. *Dale–Krueger-hatás* az elit oktatásnál, vagy a *státusz-jelzés elmélet* a luxuscikkeknél) szerint 
-    bizonyos szerepkörökben létezik mérhető visszatérülés, de ez az esetek döntő többségében **töredéke a ráfordított vagyonnak**.
-    """)
-
     alkalmazotti_profil = st.radio(
-        "Milyen munkaerőpiaci pozícióban van a háztartás fő keresője? (Befolyásolja a státuszszimbólumok megtérülését):",
+        "Milyen munkaerőpiaci pozícióban van a háztartás fő keresője?",
         [
             "Átlagos alkalmazott / Szakember / Közszféra (A státuszjelzés nem emeli a fizetést)",
             "Ügyfélszerző / Értékesítő / Vállalkozó (A megjelenés és kapcsolati tőke hozhat +5–10% bevételi prémiumot)"
         ]
     )
-
     is_sales = "Ügyfélszerző" in alkalmazotti_profil
 
-    # (Empirikus várható pénzügyi megtérülés M Ft-ban az időtáv alatt, Szakmai / Statisztikai indoklás)
     EMPIRIKUS_MEGJEGYZES = {
-        "mlm_piramis": (0.0, "A résztvevők 95–99%-ánál negatív a mérleg; nincs mérhető külső karrier-hozam."),
+        "mlm_piramis": (0.0, "FTC adatok: a résztvevők 95–99%-ánál negatív a mérleg; nincs mérhető külső karrier-hozam."),
         "prosperity_gospel": (0.0, "Nincs empirikus összefüggés a befizetett adomány és a háztartás jövedelme között."),
         "pasztori_sugallat_isteni_akarat": (0.0, "Közösségi élményt ad, de a vagyoni mérleg tisztán negatív."),
-        "biorezonancia_alternativ_diagnosztika": (-1.5, "Nemcsak 0 a pénzügyi hozam, de az elmaradt valódi kezelés miatt kieső munkaképesség további kárt okoz."),
+        "biorezonancia_alternativ_diagnosztika": (-1.5, "0 pénzügyi hozam, sőt az elmaradt valódi kezelés miatti munkaképesség-kiesés további kárt okoz."),
         "csodaszerek_anekdotikus_gyogyitas": (-2.0, "Nincs igazolt gyógyhatás; a valódi terápia halogatása súlyos egészségügyi és anyagi kockázat."),
-        "aukcios_armanipulacio": (1.8, "A műtárgy maradványértéke a másodpiacon (a felvert ár és jutalékok levonása után) jellemzően az eredeti ár 30–50%-a."),
-        "rejtett_hibak_kereskedelem": (0.8, "Az autó/termék használati értéke megvan, de a rejtett hibák javítása elviszi a piaci előnyt."),
+        "aukcios_armanipulacio": (5.5, "A műtárgy-indexek (~2–4% reálhozam) jutalékok nélkül és 'túlélési torzítással' számolnak: a divatból kimenő alkotók képei gyakran el sem kelnek, a dupla jutalék (~40%) és az infláció pedig elviszi a tőke felét."),
+        "rejtett_hibak_kereskedelem": (1.2, "A termék használati értéke megvan, de a rejtett hibák javítása elviszi a piaci előnyt."),
         "teleshop_ekszer_tv_surgetes": (0.05, "A megvásárolt bizsu/eszköz valódi másodpiaci értéke az ár töredéke."),
-        "fake_guru_course": (0.2 if is_sales else 0.0, "Átlagosan nincs mérhető bérprémium; önálló vállalkozóknál elvétve hasznosulhat egy-egy marketingtipp."),
+        "fake_guru_course": (0.2 if is_sales else 0.0, "Átlagosan nincs mérhető bérprémium; vállalkozóknál elvétve hasznosulhat egy-egy marketingtipp."),
         "dark_patterns_sub": (0.0, "Feleslegesen futó előfizetés, nulla pénzügyi megtérülés."),
-        "statusz_luxus_fogyasztas": (12.0 if is_sales else 2.5, "Maradványérték + státuszhatás: ügyfélszerzőnél mérhető a bizalmi bérprémium, átlagos állásban csak a használt óra/autó maradványértéke marad."),
+        "statusz_luxus_fogyasztas": (12.0 if is_sales else 2.5, "Nelissen & Meijers: ügyfélszerzőnél mérhető a bizalmi bérprémium, átlagos állásban csak a használt óra/autó maradványértéke marad."),
         "csoportnyomas_nyaralas_sieles": (0.0, "Pénzügyi megtérülése 0 Ft (tiszta fogyasztás), viszont magas a nem-pénzügyi családi élményértéke."),
         "presztizs_maganiskola_buborek": (14.0 if is_sales else 6.0, "Dale–Krueger-hatás: a későbbi magasabb fizetés 70–80%-a a családi háttérből fakad, maga az iskola csak mérsékelt nettó kapcsolati/nyelvi prémiumot ad."),
-        "barati_rokoni_vissza_nem_fizetett_kolcson": (0.0, "Statisztikailag a 2 éven túl húzódó, szerződés nélküli családi kölcsönök visszafizetési esélye <10%.")
+        "barati_rokoni_vissza_nem_fizetett_kolcson": (0.0, "Statisztikailag a 2 éven túl húzódó, szerződés nélküli családi kölcsönök visszafizetési esélye <10%."),
+        "unit_linked_eletbiztositas": (0.65, "4 év utáni felmondáskor a magas kezdeti költségelvonások (TKM) miatt a befizetett összegnek jellemzően csak ~30%-a jár vissza."),
+        "ingyen_gyakornok_kizsakmanyolas": (0.3, "A CV-be írt tapasztalat minimális kezdőbér-előnyt adhat, de az elmaradt 6 havi piaci bér és kamata nem térül meg."),
+        "szakertoi_elhallgatas_dragabb_termek": (0.0, "Mivel a hatóanyag azonos az olcsóbb generikummal, a többletköltség 100%-a tiszta árrés-veszteség.")
     }
 
     roi_lista = []
@@ -723,14 +727,13 @@ with tab6:
         m_id = next((x["id"] for x in st.session_state["taktikak"] if x["nev"] == modell_nev), "")
         vagyon_veszteseg = r["Teljes nettó vagyonkiesés (M Ft)"]
         varhato_visszaterules, indoklas = EMPIRIKUS_MEGJEGYZES.get(m_id, (0.0, "Nincs mérhető pénzügyi hozam."))
-
         netto_egyenleg = round(varhato_visszaterules - vagyon_veszteseg, 2)
         megterulesi_arany = round((varhato_visszaterules / max(0.1, vagyon_veszteseg)) * 100, 1)
 
         roi_lista.append({
             "Modell": modell_nev,
             "Vagyonkiesés (M Ft)": vagyon_veszteseg,
-            "Becsült pénzügyi megtérülés + maradványérték (M Ft)": varhato_visszaterules,
+            "Becsült megtérülés + maradványérték (M Ft)": varhato_visszaterules,
             "Nettó Ár/Érték Egyenleg (M Ft)": netto_egyenleg,
             "Megtérülési arány (%)": f"{megterulesi_arany}%",
             "Empirikus / Statisztikai magyarázat": indoklas
@@ -739,12 +742,15 @@ with tab6:
     df_roi = pd.DataFrame(roi_lista).sort_values("Nettó Ár/Érték Egyenleg (M Ft)", ascending=True).reset_index(drop=True)
     df_roi.index = df_roi.index + 1
     st.dataframe(df_roi, use_container_width=True)
+
     with st.expander("📖 Módszertan & Közgazdasági Források (Mire alapozzuk a megtérülési számokat?)"):
         st.markdown("""
-        A táblázat számai két pilléren nyugszanak: **empirikus közgazdasági kutatásokon** (a relatív hatások irányára) és **konzervatív magyar piaci pénzügyi modellezésen** (a forintösszegekre):
-        * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** A híres amerikai vizsgálat kimutatta, hogy azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás). A modell a nyelvi és kapcsolati tőke miatt jóváír egy mérsékelt prémiumot, de a tandíj + kamatos kamat ezt messze meghaladja.
-        * **Státuszszimbólumok (*Nelissen & Meijers, 2011 – Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos alkalmazotti pozícióban csak a tárgyak használtpiaci maradványértéke marad meg.
-        * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A műtárgyak hosszú távú átlagos reálhozama alacsony (~2–4%/év). Ha ehhez hozzávesszük a **~20–25%-os vételi és ~15–20%-os eladási jutalékot**, valamint a kamulicit miatti felülárazást és az **inflációs eróziót**, a befektető reálértéken jelentős tőke- és kamatveszteséget szenved el.
-        * **MLM & Áltudományos kezelések (*FTC / Fogyasztóvédelmi statisztikák*):** Az MLM-rendszerekbe belépők **99%-a** nettó veszteséggel zár, a tudományosan igazolatlan egészségügyi kezeléseknél pedig a valódi terápia halogatása további munkaképesség-csökkenést okoz.
+        * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** Azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás).
+        * **Státuszszimbólumok (*Nelissen & Meijers, 2011 – Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos állásban csak a tárgyak használtpiaci maradványértéke marad meg.
+    with st.expander("📖 Módszertan & Közgazdasági Források (Mire alapozzuk a megtérülési számokat?)"):
+        st.markdown("""
+        * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** Azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás).
+        * **Státuszszimbólumok (*Nelissen & Meijers, 2011 – Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos állásban csak a tárgyak használtpiaci maradványértéke marad meg.
+        * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A kutatásokban mért ~2–4%-os éves reálhozam **nyers leütési árakon (jutalékok nélkül)** értendő, és súlyos **túlélési torzítással** terhelt (a divatból kimenő festők eladatlan képei kimaradnak az indexből). Ha levonjuk a **~35–45%-os oda-vissza aukciós jutalékot**, a kamulicit-felárat és az ízlésváltozás kockázatát, a nettó reálhozam gyakran mélyen negatív.
+        * **MLM, Unit-Linked & Kuruzslás (*FTC / MNB TKM statisztikák*):** Az MLM-rendszerekbe belépők **99%-a** nettó veszteséggel zár, a magas TKM-es életbiztosítások első 2–3 évét pedig felemészti a kezdeti költségelvonás.
         """)
-
