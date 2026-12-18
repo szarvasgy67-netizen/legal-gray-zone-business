@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mlm_piramis",
+    "nev": "Többszintű hálózati értékesítés (MLM / Ál-piramis)",
+    "kategoria": "Közösségi és hálózati manipuláció",
+    "jogi_hatarvonal": "Amíg van mögötte valós termék (pl. túlárazott vitamin vagy tisztítószer), nem minősül illegális piramisjátéknak, hiába származik a bevétel 90%-a a tagtoborzásból.",
+    "pszichologiai_mechanizmus": "Sunk cost fallacy (elsüllyedt költségek csapdája), 'Te vagy a saját főnököd' illúzió, és a sikertelenség áthárítása ('nem akartad eléggé').",
+    "karosultak": "Az alsó szinteken belépő kisbefektetők 95-99%-a pénzt veszít, és tönkreteszi a baráti/családi kapcsolatait.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 9,
+    "tipikus_beveteli_modell": "Kezdőcsomag-eladás + havi kötelező önfogyasztás"
+  },
+  {
+    "id": "prosperity_gospel",
+    "nev": "Spirituális / Vallási alapú pénzgyűjtés ('Jóléti teológia')",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "Az önkéntes adományozás és a vallásszabadság védelme alatt áll. Nem ígér szerződéses megtérülést, így nem minősül csalásnak.",
+    "pszichologiai_mechanizmus": "Bűntudatkeltés, isteni jutalom ígérete ('ha adsz, tízszeresen kapod vissza'), közösségi nyomás.",
+    "karosultak": "Kiszolgáltatott, beteg vagy reményvesztett emberek, akik az utolsó megtakarításukat adják oda.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 10,
+    "tipikus_beveteli_modell": "Adómentes adományok, tized, 'gyógyító' rendezvények"
+  },
+  {
+    "id": "dark_patterns_sub",
+    "nev": "Sötét mintázatok és lemondhatatlan előfizetések (Roach Motel)",
+    "kategoria": "Digitális és szerződéses csapdák",
+    "jogi_hatarvonal": "A felhasználó rákattintott az ÁSZF-re. A feliratkozás 1 kattintás, a lemondáshoz viszont postai levél vagy telefonos ügyfélszolgálat kell.",
+    "pszichologiai_mechanizmus": "Döntési fáradtság, rejtett opt-out jelölőnégyzetek, halogatás kihasználása.",
+    "karosultak": "Átlagfogyasztók, akik hónapokig fizetnek nem használt szolgáltatásokért.",
+    "jogi_kockazat_1_10": 3,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Automatikusan megújuló próbaidőszakok"
+  },
+  {
+    "id": "fake_guru_course",
+    "nev": "'Gazdagodj meg gyorsan' mentorprogramok és mesterkurzusok",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Oktatási szolgáltatásként számlázzák, az apróbetűs részben pedig szerepel, hogy 'nincs garancia az eredményre'.",
+    "pszichologiai_mechanizmus": "FOMO (kimaradástól való félelem), bérelt luxusautókkal demonstrált hamis tekintély.",
+    "karosultak": "Pénzügyi nehézségekkel küzdő fiatalok és vállalkozni vágyók.",
+    "jogi_kockazat_1_10": 2,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Ingyenes webinárium -> 500 ezer Ft-os 'VIP' kurzus"
+  }
+]
