@@ -271,5 +271,24 @@
       "„A gyerek jövőjén spórolni a legnagyobb bűn.” → (Érzelmi zsarolás, ami elnémít minden racionális pénzügyi számítást.)"
     ],
     "def_belepo_koltseg": 500000, "def_havi_kiadas": 220000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 3000
+  },
+,
+  {
+    "id": "barati_rokoni_vissza_nem_fizetett_kolcson",
+    "nev": "Rokoni és baráti 'kölcsönök', amik soha nem térnek vissza",
+    "kategoria": "Érzelmi és transzcendens kizsákmányolás",
+    "jogi_hatarvonal": "Írásos szerződés és tanúk nélkül adott készpénz vagy utalás ('ajándék' vagy 'közös költség' jogcímen). Peres úton szinte bizonyíthatatlan, a behajtás pedig a családi kapcsolat teljes felbomlásával járna.",
+    "pszichologiai_mechanizmus": "Érzelmi zsarolás ('a családnak segíteni kell'), áldozatszerep felvétele, bűntudat-áthárítás (végül a hitelező érzi magát kínosan, ha rákérdez a saját pénzére).",
+    "karosultak": "Empatikus, megbízható családtagok és barátok, akik a saját vésztartalékukat adják oda, és évekig hitegetik őket.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Egyszeri nagyobb 'áthidaló segítség' + időszakos kisebb 'kisegítések' visszafizetés nélkül",
+    "top_argumentaciok": [
+      "„Csak jövő hónapig kell, amíg bejön az a nagy utalás / megkapom a bónuszt, te vagy az egyetlen, akire számíthatok!” → (Sürgősség és kizárólagos bizalom hízelgő kombinációja.)",
+      "„Neked úgyis jól megy, nekem meg most ezen múlik mindenem – hát nem segít a család / egy igaz barát?” → (Morális kényszerítés: ha nem adsz, önzőnek állítanak be.)",
+      "„Hogy kérheted most számon rajtam, amikor látod, milyen nehéz helyzetben vagyok?! Neked csak a pénz számít?” → (Támadás a legjobb védekezés: az adós megsértődik, hogy ne kelljen fizetnie.)",
+      "„Amint egyenesbe jövök, kamatostul megadom, esküszöm!” → (Határidő nélküli ígéret, ami soha nem teljesül, mert mindig jön egy 'újabb vészhelyzet'.)"
+    ],
+    "def_belepo_koltseg": 1500000, "def_havi_kiadas": 25000, "def_havi_bevetel": 0, "def_ebredes_honap": 60, "def_halozat_meret": 1
   }
 ]
