@@ -186,7 +186,61 @@ DEFAULT_TAKTIKAK = [
       "„A lemondási kérelmét rögzítettük, kollégánk 15 munkanapon belül telefonon keresi.” → (Időhúzás a következő számlázási ciklusig.)"
     ],
     "def_belepo_koltseg": 0, "def_havi_kiadas": 8900, "def_havi_bevetel": 0, "def_ebredes_honap": 11, "def_halozat_meret": 50000
+  },
+    ,
+  {
+    "id": "statusz_luxus_fogyasztas",
+    "nev": "Státuszadó: Erőn felüli autóvásárlás, luxusórák és logózott ruhák",
+    "kategoria": "Közösségi és hálózati manipuláció",
+    "jogi_hatarvonal": "Teljesen szabad piaci vásárlás és lízingszerződés. A luxusipar a termék fizikai önköltségének 20–50-szeresét kéri el a márkanévért, amit a fogyasztó önként fizet ki.",
+    "pszichologiai_mechanizmus": "Veblen-hatás (minél drágább, annál kívánatosabb), Diderot-effektus (egy luxustárgy magával rántja a többi cseréjét), kirekesztéstől való félelem.",
+    "karosultak": "Középosztálybeli családok, akik vagyonépítés helyett lízingre, hitelre és értékvesztő státuszszimbólumokra égetik el a jövedelmüket.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 7,
+    "tipikus_beveteli_modell": "Magas árrésű luxuscikkek + hosszú futamidejű autófinanszírozási kamatok",
+    "top_argumentaciok": [
+      "„Ebben a körben nem jelenhetsz meg egy 10 éves autóval, mert nem vesznek komolyan üzletileg!” → (A szakmai hitelesség összekötése a hitelből vett lemezzel.)",
+      "„Egy svájci luxusóra / designer táska nem kiadás, hanem értékálló befektetés!” → (Önigazolás: a legtöbb modell a bolt elhagyásakor veszít az értékéből.)",
+      "„Megérdemlem ennyi munka után, csak egyszer élünk!” → (Az érzelmi jutalmazás használata a jövőbeli pénzügyi szabadság felélésére.)",
+      "„A minőséget meg kell fizetni, ez 20 évig kitart.” → (Miközben 2 év múlva lecserélik az újabb kollekcióra.)"
+    ],
+    "def_belepo_koltseg": 4500000, "def_havi_kiadas": 280000, "def_havi_bevetel": 0, "def_ebredes_honap": 60, "def_halozat_meret": 15000
+  },
+  {
+    "id": "csoportnyomas_nyaralas_sieles",
+    "nev": "Társasági licit: 5 csillagos nyaralások és drága síelések kényszere",
+    "kategoria": "Közösségi és hálózati manipuláció",
+    "jogi_hatarvonal": "Idegenforgalmi szolgáltatás, ahol a vendég önként foglalja le a prémium csomagot. A kényszert a baráti/szülői közösség és a közösségi média gyakorolja.",
+    "pszichologiai_mechanizmus": "Társas összehasonlítás, FOMO, 'ha nem posztolod, meg sem történt' kényszer, a gyerekek előtti szégyenkezés elkerülése.",
+    "karosultak": "Családok, akik személyi kölcsönt vesznek fel egy 1 hetes alpesi síelésre vagy egzotikus útra, hogy tartsák a lépést a baráti körrel.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 6,
+    "tipikus_beveteli_modell": "Szezonális prémium turizmus + személyi kölcsönök és hitelkártya-kamatok",
+    "top_argumentaciok": [
+      "„Mindenki az osztályból / baráti körből Ausztriába megy síelni, nem maradhat ki pont a mi gyerekünk!” → (A szülői bűntudat és a gyerek közösségi státuszának monetizálása.)",
+      "„Nem tárgyakat gyűjtünk, hanem élményeket, az emlékeinket senki nem veheti el!” → (Kognitív átkeretezés, amivel bármilyen túlárazott luxusút megindokolható.)",
+      "„Ha már elmegyünk, ne spóroljunk, legyen all-inclusive 5 csillag, egész évben ezért dolgoztunk!” → (A mértéktartás megbélyegzése.)"
+    ],
+    "def_belepo_koltseg": 0, "def_havi_kiadas": 150000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 20000
+  },
+  {
+    "id": "presztizs_maganiskola_buborek",
+    "nev": "Presztízs-magániskolák és diplomagyárak (Kétes munkaerőpiaci értékkel)",
+    "kategoria": "Információs aszimmetria",
+    "jogi_hatarvonal": "Akkreditált vagy magán oktatási intézményként működnek. A tandíjért cserébe oktatást és papírt adnak, de a munkaerőpiaci megtérülésért nincs jogi garancia.",
+    "pszichologiai_mechanizmus": "Elitizmus-illúzió ('a mi gyerekünk nem járhat átlagos iskolába'), szülői szorongás a gyerek jövője miatt, kapcsolatrendszer-ígéret.",
+    "karosultak": "Szülők, akik milliókat fizetnek ki évente olyan képzésekért, amelyek végén a diploma vagy tudás alig ér többet az ingyenes állami képzésnél.",
+    "jogi_kockazat_1_10": 1,
+    "moralis_kar_1_10": 8,
+    "tipikus_beveteli_modell": "Féléves/éves magas tandíjak + 'alapítványi hozzájárulások' és kötelező különprogramok",
+    "top_argumentaciok": [
+      "„Itt nemcsak diplomát kap, hanem egy életre szóló elit kapcsolatrendszert!” → (Sokszor csak hasonlóan eladósodott, státuszkereső családok gyerekei ülnek az évfolyamon.)",
+      "„Az állami oktatás összeomlott, ha jót akarsz a gyerekednek, ez az egyetlen út.” → (Szülői pánikkeltés a kritikus ár-érték arány elemzése helyett.)",
+      "„A gyerek jövőjén spórolni a legnagyobb bűn.” → (Érzelmi zsarolás, ami elnémít minden racionális pénzügyi számítást.)"
+    ],
+    "def_belepo_koltseg": 500000, "def_havi_kiadas": 220000, "def_havi_bevetel": 0, "def_ebredes_honap": 48, "def_halozat_meret": 3000
   }
+
 ]
 
 if "egyedi_taktikak" not in st.session_state:
