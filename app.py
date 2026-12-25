@@ -143,7 +143,7 @@ REJTO_AFORIZMAK = [
     "„Aki fél a farkastól, az ne menjen az erdőbe, vagy vigyen magával puskát.” (A láthatatlan légió)",
     "„A nagy szavak mögött gyakran üres zsebek lapulnak.” (Piszkos Fred, a kapitány)",
     "„Ne higgy a szemednek, főleg ha valaki éppen belenyúlt a zsebedbe!” (A megkerült cirkáló)"
-]
+  ]
   {
     "id": "aukcios_armanipulacio",
     "nev": "Műtárgy- és festményaukciós ármanipuláció (Kamulicit & 'Árcsinálás')",
