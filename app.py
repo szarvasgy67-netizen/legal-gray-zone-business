@@ -406,7 +406,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # --- 1. FÜL: KATALÓGUS & REJTŐ-PAJZSOK ---
 with tab1:
     if not df.empty:
-        kategoriak = ["Összes kategória"] + sorted(df["kategoria"].unique().tolist())
+        kategoriak = ["Összes kategória"] + sorted(df["kategoria"].dropna().astype(str).unique().tolist())
         valasztott_kat = st.selectbox("Szűrés kategória szerint:", kategoriak)
         szurt_df = df if valasztott_kat == "Összes kategória" else df[df["kategoria"] == valasztott_kat]
         for _, row in szurt_df.iterrows():
