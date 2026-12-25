@@ -143,9 +143,16 @@ REJTO_AFORIZMAK = [
     "„Aki fél a farkastól, az ne menjen az erdőbe, vagy vigyen magával puskát.” (A láthatatlan légió)",
     "„A nagy szavak mögött gyakran üres zsebek lapulnak.” (Piszkos Fred, a kapitány)",
     "„Ne higgy a szemednek, főleg ha valaki éppen belenyúlt a zsebedbe!” (A megkerült cirkáló)"
-  ]
+]
+
+DEFAULT_TAKTIKAK = [
+  {
+    "id": "mlm_piramis",
+    # ... (itt jön a 2/7. részlet többi sora a csodaszerek_anekdotikus_gyogyitas végéig) ...
+  },
   {
     "id": "aukcios_armanipulacio",
+
     "nev": "Műtárgy- és festményaukciós ármanipuláció (Kamulicit & 'Árcsinálás')",
     "kategoria": "Információs aszimmetria",
     "jogi_hatarvonal": "Az aukciósház szabályzata szerint a kikiáltó a beadó megbízásából a limitárig maga is licitálhat ('chandelier bidding'). Utólag nem bizonyítható, hogy egy telefonos licitáló valódi vevő volt-e.",
