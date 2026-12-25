@@ -5,8 +5,18 @@ import plotly.graph_objects as go
 import json
 import difflib
 import re
+import os
+from google import genai
+from pydantic import BaseModel, Field
 
 st.set_page_config(page_title="Legális Szürkezóna & Manipuláció-Detektor", page_icon="⚖️", layout="wide")
+
+class ManipulacioElemzes(BaseModel):
+    kockazati_index: int = Field(description="0-tól 100-ig terjedő manipulációs kockázati pontszám")
+    valodi_szandek: str = Field(description="Rövid összefoglaló: őszinte közlésről, kritikáról vagy manipulációról van-e szó")
+    azonositott_trukkok: list[str] = Field(description="A szövegben talált pszichológiai trükkök és manipulatív mondatok magyarázata")
+    hasonlo_modell: str = Field(description="A katalógus-modellek közül melyikre hasonlít leginkább (vagy 'Egyik sem')")
+    rejto_pajzs: str = Field(description="Egyetlen szellemes, Rejtő Jenő stílusú önvédelmi mondat a szövegre szabva")
 
 DEFAULT_TAKTIKAK = [
   {
@@ -333,23 +343,23 @@ REJTO_PAJZS = {
     "ingyen_gyakornok_kizsakmanyolas": "„Fél éve ingyen viszem a hátamon az egész osztály adminisztrációját, de a főnök tegnap megveregette a vállamat, és azt mondta, hogy fényes jövő áll előttem – az ilyen erkölcsi tőkét pedig nem lehet forintban mérni.”",
     "szakertoi_elhallgatas_dragabb_termek": "„Ugyanaz a hatóanyag van a háromszáz forintos tablettában is, de a négyezer forintosnak sokkal bizalomgerjesztőbb a doboza, és a patikus úr is olyan meggyőzően bólogatott, hogy biztosan jobban hat.”"
 }
+
 if "egyedi_taktikak" not in st.session_state:
     st.session_state["egyedi_taktikak"] = []
 st.session_state["taktikak"] = DEFAULT_TAKTIKAK + st.session_state["egyedi_taktikak"]
+df = pd.DataFrame(st.session_state["taktikak"])
 
 st.title("⚖️ Legális Szürkezóna: Amorális, de Büntetlen Üzleti Elvek")
 st.markdown("Ez az alkalmazás olyan üzleti, spirituális, kereskedelmi és digitális modelleket boncolgat, amelyek **súlyos anyagi vagy lelki kárt okoznak**, mégis **teljesen legálisak** maradnak. *(Kizárólag fogyasztóvédelmi és edukációs célokat szolgál.)*")
 
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "📚 Katalógus & Kedvenc Érveik",
-    "🔍 Élő Szómágia-Detektor",
+    "🔍 Élő AI & Szómágia-Detektor",
     "💸 'Megérési' Kalkulátor (Loser vs. Ötletgazda)",
     "📊 Jogi vs. Morális Mátrix",
     "➕ Új Taktika Hozzáadása",
     "📉 Vagyonrombolási Rangsor"
 ])
-
-df = pd.DataFrame(st.session_state["taktikak"])
 
 # --- 1. FÜL: KATALÓGUS & REJTŐ-PAJZSOK ---
 with tab1:
@@ -374,105 +384,102 @@ with tab1:
                 if pajzs_szoveg:
                     st.info(f"🎩 **Az Áldozat Önámítási Pajzsa (Rejtő Jenő módra):** *{pajzs_szoveg}*")
 
-# --- 2. FÜL: ÉLŐ SZÓMÁGIA-DETEKTOR ---
+# --- 2. FÜL: HIBRID AI & SZÓMÁGIA-DETEKTOR ---
 with tab2:
-    st.subheader("🔍 Élő Szövegelemző & Szómágia-Detektor (17 Modellre Kalibrálva)")
+    st.subheader("🔍 Élő AI & Szómágia-Detektor")
+    try:
+        alap_kulcs = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        alap_kulcs = os.environ.get("GEMINI_API_KEY", "")
+
+    if alap_kulcs:
+        api_kulcs = alap_kulcs
+        st.caption("🟢 AI Elemzőmotor aktív (Szerveroldali Gemini API-kulccsal)")
+    else:
+        api_kulcs = st.text_input("Ingyenes Gemini API-kulcs (ha üres, az offline kulcsszókereső fut):", type="password")
+
     minta_szoveg = (
         "Kedves Testvéreim, fel szeretném hívni a figyelmeteket a Malakiás átokra, amiben arról van szó, "
         "hogy Istent csalták meg a tizeddel és az áldoznivalóval. Már Ábrahám is adott tizedet, ez örök kötelezettség!"
     )
     vizsgalt_szoveg = st.text_area("Vizsgálandó szöveg:", value=minta_szoveg, height=140)
-    erzekenyseg = st.slider("Körülbelüli egyezés érzékenysége:", min_value=0.65, max_value=0.95, value=0.76, step=0.02)
-
-    POZITIV_KIVETELEK = ["jókedvű adakozó", "szabad akarat", "nincs kényszer", "nem kötelező", "szívből jövő", "önkéntes támogatás"]
-
-    MINTAK = {
-        "1. Vallási tizedkényszer, átok-fenyegetés & Ábrahám-érv": [
-            "malakiás", "átok", "átkot", "átokra", "tized", "áldoznivaló", "istent csal", "istent lop", "meglopjátok",
-            "ábrahám is adott", "ábrahám tized", "kötelező tized", "szívemre helyezte", "engedelmesség",
-            "ne a bankszámládra", "prófétai", "isteni akarat", "vess magot", "tízszeresen", "hitből cselekedj"
-        ],
-        "2. MLM & Hálózati toborzó szómágia": [
-            "passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "legnagyobb piramisjáték",
-            "nem akarod eléggé", "negatívak a barátaid", "életminőséget adunk", "gyémánt szint", "eszembe jutottál", "belső kör"
-        ],
-        "3. Kuruzslás, Biorezonancia & Csodaszer-ígéretek": [
-            "sejtszinten", "gyógyszerlobbi", "energetikai blokk", "méregtelenítés", "gyógyulási krízis",
-            "ismerősöm meggyógyult", "mellékhatások nélkül", "eltitkolják", "közérzetjavító", "ősi természetes formula", "nincs veszítenivalód"
-        ],
-        "4. Teleshop, VIP kurzus & Hamis sürgetés (FOMO)": [
-            "csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "csak ebben az adásban", "izzanak a vonalak",
-            "már csak pár darab", "kihagyhatatlan alkalom", "eredeti árra", "iskola rabszolgának", "tudás a legjobb befektetés"
-        ],
-        "5. Aukciós kamulicit & Kereskedelmi rejtett hibák": [
-            "telefonos licitáló", "rekordáron", "történelmi pillanat", "értékálló befektetés", "külföldi gyűjtő",
-            "megtekintett állapotban", "idős orvos", "garázsban állt", "indultak érte", "elkallódtak a számlák", "kopó alkatrész"
-        ],
-        "6. Státuszadó, Csoportnyomás & Magániskolai zsarolás": [
-            "nem vesznek komolyan", "másik ligában", "megérdemlem", "csak egyszer élünk", "élményeket gyűjtünk",
-            "mindenki oda megy", "elit kapcsolatrendszer", "állami oktatás összeomlott", "gyerek jövőjén spórolni"
-        ],
-        "7. Sötét előfizetések & Vissza nem fizetett rokoni kölcsön": [
-            "próbáld ki ingyen", "elveszíted a kedvezményed", "15 munkanapon belül", "jövő hónapig kell",
-            "egyetlen, akire számíthatok", "hát nem segít a család", "neked csak a pénz számít", "kamatostul megadom"
-        ],
-        "8. Biztosítási ügynök, ingyen gyakornok & szakértői elhallgatás": [
-            "állami nyugdíj összeomlik", "adójóváírás", "ingyen pénz", "bármikor hozzáférhetsz",
-            "tapasztalatot szerzel", "jól mutat az önéletrajzban", "szakmai alázat", "ranglétra alján",
-            "legtisztább formula", "egészségeden ne spórolj", "saját családomnak is"
-        ]
-    }
+    erzekenyseg = st.slider("Offline kulcsszókereső érzékenysége (ha nincs AI kulcs):", min_value=0.65, max_value=0.95, value=0.76, step=0.02)
 
     if st.button("🔎 Szöveg átvilágítása", type="primary"):
-        szoveg_lower = vizsgalt_szoveg.lower()
-        szavak_a_szovegben = re.findall(r'\w+', szoveg_lower)
-        talalt_pozitiv = [p for p in POZITIV_KIVETELEK if p in szoveg_lower]
-        talalatok = []
-        osszes_talalat = 0
-
-        for kategoria, kulcsszavak in MINTAK.items():
-            megtalalt_szavak = []
-            for kw in kulcsszavak:
-                if kw in szoveg_lower:
-                    megtalalt_szavak.append(kw)
-                elif " " not in kw and len(kw) >= 4:
-                    kozeliek = difflib.get_close_matches(kw, szavak_a_szovegben, n=1, cutoff=erzekenyseg)
-                    if kozeliek:
-                        megtalalt_szavak.append(f"{kozeliek[0]} (~{kw})")
-                elif " " in kw:
-                    kw_szavak = kw.split()
-                    n_w = len(kw_szavak)
-                    for i in range(len(szavak_a_szovegben) - n_w + 1):
-                        ablak = " ".join(szavak_a_szovegben[i:i+n_w])
-                        if difflib.SequenceMatcher(None, kw, ablak).ratio() >= erzekenyseg:
-                            megtalalt_szavak.append(f"„{ablak}” (~{kw})")
-                            break
-            if megtalalt_szavak:
-                osszes_talalat += len(megtalalt_szavak)
-                talalatok.append((kategoria, megtalalt_szavak))
-
-        manipulacios_index = min(100, osszes_talalat * 18)
-        col_d1, col_d2 = st.columns([1, 2])
-        with col_d1:
-            st.metric("Manipulációs Kockázati Index", f"{manipulacios_index} / 100")
-            if talalt_pozitiv and manipulacios_index == 0:
-                st.success(f"🕊️ VALÓDI ÖNKÉNTESSÉG: ({', '.join(talalt_pozitiv)})")
-            elif manipulacios_index >= 60:
-                st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY: Több klasszikus szómágia-panel azonosítható.")
-            elif manipulacios_index >= 25:
-                st.warning("🟡 KÖZEPES KOCKÁZAT: Gyanús marketing-panelek találhatók benne.")
-            else:
-                st.success("🟢 ALACSONY KOCKÁZAT: Nem tartalmaz tipikus szürkezónás hívószavakat.")
-        with col_d2:
-            if talalatok:
-                st.markdown("**Azonosított szómágia és manipulációs technikák:**")
-                for kat, szavak in talalatok:
-                    st.markdown(f"- **{kat}** → *Találatok:* `{', '.join(szavak)}`")
-            elif talalt_pozitiv:
-                st.info("A szöveg az önkéntes, örömteli adakozást hangsúlyozza.")
-            else:
-                st.info("A megadott minták alapján nem találtam tipikus manipulációs kulcsszavakat.")
-
+        if api_kulcs.strip():
+            try:
+                client = genai.Client(api_key=api_kulcs.strip())
+                modell_lista = "\n".join([f"- {t['nev']} ({t['pszichologiai_mechanizmus']})" for t in st.session_state["taktikak"]])
+                prompt = f"""
+                Elemezd az alábbi magyar nyelvű szöveget fogyasztóvédelmi és pszichológiai szempontból!
+                Ha a szöveg csupán elemzi, kritizálja vagy parodizálja a manipulációt, akkor alacsony (0-15) kockázati pontszámot adj!
+                Ismert modelljeink referenciaként:
+                {modell_lista}
+                Vizsgálandó szöveg:
+                \"\"\"{vizsgalt_szoveg}\"\"\"
+                """
+                with st.spinner("AI pszichológiai átvilágítás folyamatban..."):
+                    response = client.models.generate_content(
+                        model="gemini-2.5-flash-lite",
+                        contents=prompt,
+                        config={
+                            "response_mime_type": "application/json",
+                            "response_schema": ManipulacioElemzes,
+                            "temperature": 0.2,
+                        },
+                    )
+                eredmeny = json.loads(response.text)
+                pont = eredmeny["kockazati_index"]
+                c1, c2 = st.columns([1, 2])
+                with c1:
+                    st.metric("AI Manipulációs Index", f"{pont} / 100")
+                    if pont >= 60:
+                        st.error("🔴 MAGAS MANIPULÁCIÓS VESZÉLY")
+                    elif pont >= 25:
+                        st.warning("🟡 KÖZEPES KOCKÁZAT")
+                    else:
+                        st.success("🟢 ALACSONY KOCKÁZAT")
+                    st.caption(f"**Legközelebbi modell:** {eredmeny['hasonlo_modell']}")
+                with c2:
+                    st.markdown(f"**Értékelés:** {eredmeny['valodi_szandek']}")
+                    if eredmeny["azonositott_trukkok"]:
+                        st.markdown("**Feltárt pszichológiai trükkök:**")
+                        for trukk in eredmeny["azonositott_trukkok"]:
+                            st.markdown(f"- {trukk}")
+                    st.info(f"🎩 **Rejtő-pajzs erre az esetre:** *{eredmeny['rejto_pajzs']}*")
+            except Exception as e:
+                st.error(f"API hiba történt (ellenőrizd a kulcsot vagy a kvótát): {e}")
+        else:
+            POZITIV_KIVETELEK = ["jókedvű adakozó", "szabad akarat", "nincs kényszer", "nem kötelező", "szívből jövő", "önkéntes támogatás"]
+            MINTAK = {
+                "1. Vallási tizedkényszer & átok-fenyegetés": ["malakiás", "átok", "tized", "áldoznivaló", "istent csal", "ábrahám is adott", "szívemre helyezte", "engedelmesség", "prófétai", "vess magot", "tízszeresen"],
+                "2. MLM & Hálózati toborzó szómágia": ["passzív jövedelem", "anyagi függetlenség", "saját főnököd", "tengerpartról", "legnagyobb piramisjáték", "nem akarod eléggé", "gyémánt szint"],
+                "3. Kuruzslás & Csodaszer-ígéretek": ["sejtszinten", "gyógyszerlobbi", "energetikai blokk", "méregtelenítés", "gyógyulási krízis", "ismerősöm meggyógyult", "közérzetjavító"],
+                "4. Teleshop, VIP kurzus & Hamis sürgetés": ["csak ma", "éjfélig", "utolsó lehetőség", "bezárul a kapu", "izzanak a vonalak", "eredeti árra", "iskola rabszolgának"],
+                "5. Aukciós kamulicit & Rejtett hibák": ["telefonos licitáló", "rekordáron", "értékálló befektetés", "idős orvos", "garázsban állt", "elkallódtak a számlák"],
+                "6. Státuszadó & Magániskolai zsarolás": ["nem vesznek komolyan", "másik ligában", "csak egyszer élünk", "élményeket gyűjtünk", "elit kapcsolatrendszer", "gyerek jövőjén spórolni"],
+                "7. Sötét előfizetések & Rokoni kölcsön": ["próbáld ki ingyen", "elveszíted a kedvezményed", "15 munkanapon belül", "egyetlen, akire számíthatok", "kamatostul megadom"],
+                "8. Biztosítási ügynök, gyakornok & szakértő": ["állami nyugdíj összeomlik", "adójóváírás", "ingyen pénz", "tapasztalatot szerzel", "szakmai alázat", "legtisztább formula"]
+            }
+            szoveg_lower = vizsgalt_szoveg.lower()
+            szavak_a_szovegben = re.findall(r'\w+', szoveg_lower)
+            talalt_pozitiv = [p for p in POZITIV_KIVETELEK if p in szoveg_lower]
+            talalatok, osszes_talalat = [], 0
+            for kategoria, kulcsszavak in MINTAK.items():
+                megtalalt_szavak = [kw for kw in kulcsszavak if kw in szoveg_lower]
+                if megtalalt_szavak:
+                    osszes_talalat += len(megtalalt_szavak)
+                    talalatok.append((kategoria, megtalalt_szavak))
+            manipulacios_index = min(100, osszes_talalat * 18)
+            col_d1, col_d2 = st.columns([1, 2])
+            with col_d1:
+                st.metric("Offline Manipulációs Index", f"{manipulacios_index} / 100")
+            with col_d2:
+                if talalatok:
+                    for kat, szavak in talalatok:
+                        st.markdown(f"- **{kat}** → `{', '.join(szavak)}`")
+                else:
+                    st.info("Nem találtam tipikus manipulációs kulcsszavakat.")
 # --- 3. FÜL: "MEGÉRÉSI" KALKULÁTOR (LOSER VS. ÖTLETGAZDA) ---
 with tab3:
     st.subheader("💸 'Megérési' Kalkulátor: Mennyit bukik a 'Loser' vs. Mennyit nyer az Ötletgazda?")
@@ -532,21 +539,27 @@ with tab3:
 # --- 4. FÜL: MÁTRIX GRAFIKON ---
 with tab4:
     st.subheader("A 'Tökéletes Szürkezóna' Térképe")
+    st.caption("Vidd az egeret a pontok fölé a modellek teljes nevéhez és adataihoz!")
     if not df.empty:
+        df_plot = df.copy()
+        df_plot["rovid_nev"] = df_plot["nev"].apply(lambda x: x[:26] + "..." if len(x) > 26 else x)
         fig = px.scatter(
-            df,
+            df_plot,
             x="jogi_kockazat_1_10",
             y="moralis_kar_1_10",
-            text="nev",
+            text="rovid_nev",
+            hover_name="nev",
+            hover_data={"rovid_nev": False, "tipikus_beveteli_modell": True},
             color="kategoria",
-            size=[18]*len(df),
+            size=[18]*len(df_plot),
             labels={
                 "jogi_kockazat_1_10": "Jogi kockázat (1 = Teljesen legális, 10 = Határeset)",
-                "moralis_kar_1_10": "Morális és anyagi kár (1 = Enyhe, 10 = Egzisztenciális pusztítás)"
+                "moralis_kar_1_10": "Morális és anyagi kár (1 = Enyhe, 10 = Egzisztenciális pusztítás)",
+                "tipikus_beveteli_modell": "Bevételi modell"
             },
             range_x=[0, 11],
             range_y=[0, 11],
-            height=540
+            height=560
         )
         fig.update_traces(textposition="top center")
         st.plotly_chart(fig, use_container_width=True)
@@ -598,14 +611,7 @@ with tab5:
             }
             st.session_state["egyedi_taktikak"].append(uj_elem)
             st.success(f"Sikeresen hozzáadva: {nev}!")
-
-    json_str = json.dumps(st.session_state["taktikak"], ensure_ascii=False, indent=2)
-    st.download_button(
-        label="📥 Frissített taktikak.json letöltése",
-        data=json_str,
-        file_name="taktikak.json",
-        mime="application/json"
-    )
+            st.rerun()
 # --- 6. FÜL: VAGYONROMBOLÁSI RANGSOR & EMPIRIKUS ÁR/ÉRTÉK MÉRLEG ---
 with tab6:
     st.subheader("📉 Háztartási Vagyonrombolási Rangsor (Életszerű Ébredési Időkkel)")
@@ -747,8 +753,15 @@ with tab6:
         st.markdown("""
         * **Elit / Magániskolák (*Dale & Krueger, 2002, 2014*):** Azonos képességű és családi hátterű diákoknál a méregdrága magánegyetem és a jó nevű állami egyetem között **nincs szignifikáns különbség a későbbi keresetben** (a magasabb jövedelem döntő része szelekciós torzítás).
         * **Státuszszimbólumok (*Nelissen & Meijers, 2011 - Evolution and Human Behavior*):** Kísérletek igazolták, hogy a jól látható luxusmárkák viselése ügyfélszerző/értékesítő munkakörben valóban hozhat bizalmi bérprémiumot, míg átlagos állásban csak a tárgyak használtpiaci maradványértéke marad meg.
-        * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A kutatásokban mért ~2-4%-os éves reálhozam **nyers leütési árakon (jutalékok nélkül)** értendő, és súlyos **túlélési torzítással** terhelt (a divatból kimenő festők eladatlan képei kimaradnak az indexből). Ha levonjuk a **~35-45%-os oda-vissza aukciós jutalékot**, a kamulicit-felárat és az ízlésváltozás kockázatát, a nettó reálhozam gyakran mélyen negatív.
-        * **MLM, Unit-Linked & Kuruzslás (*FTC / MNB TKM statisztikák*):** Az MLM-rendszerekbe belépők **99%-a** nettó veszteséggel zár, a magas TKM-es életbiztosítások első 2-3 évét pedig felemészti a kezdeti költségelvonás.
+        * **Műtárgy-aukciók (*Mei Moses Art Index / Renneboog & Spaenjers, 2013*):** A kutatásokban mért ~2–4%-os éves reálhozam **nyers leütési árakon (jutalékok nélkül)** értendő, és súlyos **túlélési torzítással** terhelt (a divatból kimenő festők eladatlan képei kimaradnak az indexből). Ha levonjuk a **~35–45%-os oda-vissza aukciós jutalékot**, a kamulicit-felárat és az ízlésváltozás kockázatát, a nettó reálhozam gyakran mélyen negatív.
+        * **MLM, Unit-Linked & Fogyasztóvédelmi adatok (*FTC / MNB TKM*):** Az amerikai Szövetségi Kereskedelmi Bizottság (FTC) elemzései szerint az MLM-résztvevők 95–99%-a veszteséges, míg az MNB Teljes Költségmutató (TKM) adatai igazolják, hogy a korai visszavásárlás (3–5 éven belül) a kezdeti jutalék-elvonások miatt drasztikus tőkevesztéssel jár.
         """)
 
-
+    st.markdown("---")
+    json_str = json.dumps(st.session_state["taktikak"], ensure_ascii=False, indent=2)
+    st.download_button(
+        label="📥 Frissített taktikak.json letöltése",
+        data=json_str,
+        file_name="taktikak.json",
+        mime="application/json"
+    )
